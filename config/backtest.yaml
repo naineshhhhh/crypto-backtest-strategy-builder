@@ -1,0 +1,18 @@
+taker_fee_pct: 0.0005
+
+slippage_bps:
+  BTCUSD: 2
+  ETHUSD: 3
+  SOLUSD: 5
+
+capital_usd: 1000
+risk_per_trade_usd: 50
+leverage: 25
+notional_cap_pct_of_buying_power: 0.25
+
+fallback_stop:
+  type: atr
+  period: 14
+  mult: 2
+
+is_oos_split: 0.7

@@ -1,0 +1,5 @@
+# Schema per entry: {date, label, category}
+# date: YYYY-MM-DD
+# label: short event name
+# category: free-text grouping (e.g. macro, exchange, halving)
+events: []

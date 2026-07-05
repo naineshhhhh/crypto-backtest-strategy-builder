@@ -1,0 +1,15 @@
+Sydney:
+  start_utc: "22:00"
+  end_utc: "06:00"
+
+Tokyo:
+  start_utc: "00:00"
+  end_utc: "09:00"
+
+London:
+  start_utc: "08:00"
+  end_utc: "16:00"
+
+NewYork:
+  start_utc: "13:00"
+  end_utc: "22:00"

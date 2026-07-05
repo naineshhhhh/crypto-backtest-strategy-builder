@@ -1,0 +1,119 @@
+# Crypto Backtesting & Strategy Builder
+
+Backtest 8 TradingView Pine strategies on Delta Exchange India historical data (Python),
+then evolve them: (T1) run as-is across timeframes, (T2) permute/combine, (T3) derive new
+patterns. All results must survive out-of-sample validation before being called "edges".
+
+## Non-Negotiable Rules (read every session)
+
+1. **No lookahead bias — ever.** Decisions on bar N may only use data through bar N's close.
+   Fills execute at bar N+1 open. Never use a bar's high/low/close to trigger an intrabar
+   action decided on that same bar unless modeling a stop/limit whose level was set earlier.
+2. **Costs always modeled.** Taker fee (config, default 0.05%), slippage (config, default
+   2 bps BTC / 3 bps ETH / 5 bps SOL), funding on positions held across funding timestamps.
+   Every trade log row carries THREE PnL columns: `pnl_gross`, `pnl_net_fees`,
+   `pnl_net_all` (fees + slippage + funding).
+3. **OOS validation is mandatory.** Chronological split: first 70% in-sample (IS), last 30%
+   out-of-sample (OOS). Anything tuned/selected/discovered on IS must be reported with its
+   OOS result side by side. Never present an IS-only number as a finding.
+4. **Minimum sample rule.** Any slice-level claim (session, weekday, event-day, combo)
+   requires ≥ 30 trades in that slice, else label it `INSUFFICIENT_SAMPLE`.
+5. **Every indicator gets a known-answer unit test** (hand-computed or reference values).
+   Match TradingView semantics: Wilder's smoothing for RSI/ATR, proper EMA seeding, warmup
+   bars excluded from signals.
+6. **Raw data is immutable.** Never edit/overwrite raw candle parquet files; corrections go
+   in the loader layer. Incremental updates only append.
+7. **Ask before assuming.** If a Pine script is ambiguous, STOP and list the ambiguity for
+   the user instead of guessing.
+
+## Trading Spec
+
+- Instruments: BTCUSD, ETHUSD, SOLUSD perpetuals on Delta Exchange **India**
+  (`https://api.india.delta.exchange`).
+- Timeframes to backtest: 5m, 15m, 1h. HTF confirmation (4h/1d) allowed as a variant.
+- History: maximum available per symbol×timeframe, up to 3 years. Report actual coverage.
+- Accounting currency: **USD**.
+- Capital: $1,000. Long and short. Multiple concurrent positions allowed in backtests
+  (the live "1 position at a time" rule is FUTURE-ONLY — note it, don't implement it).
+- Position sizing (risk-based, in this order):
+  1. Risk per trade: $50 fixed.
+  2. Stop: EVERY trade always has one — no stopless trades, ever. The fallback stop
+     (2 × ATR(14), config; alternative: fixed %) is computed on every entry. Effective
+     stop = the TIGHTER of {strategy's native stop, fallback}, so the fallback is a
+     permanent max-loss backstop even when a script defines its own stop.
+     Never invent stops inside Pine logic; fallback lives locally in the engine.
+  3. Qty = $50 / stop_distance_usd.
+  4. Notional cap = $6,250 (25% of 25× leverage on $1,000). If qty notional exceeds cap,
+     clamp to cap — that trade then risks < $50, which is accepted.
+- Margin: model **cross margin**. Liquidation is simulated as a backstop
+  (approx. wallet-balance exhaustion), but the strategy stop should almost always bind.
+- Funding: applied at Delta's funding timestamps (8h) for positions held across them.
+
+## Data Layer
+
+- Source: Delta India only. Endpoint `GET /v2/history/candles`
+  (params: symbol, resolution, start, end — unix seconds). Public data; no key needed,
+  but rate limits apply (weight-based, 5-min window, 429 on breach). Paginate in
+  time-window chunks, ~2000 candles/request; retry with backoff on 429.
+- Storage: parquet under `data/raw/{symbol}/{timeframe}/`, partitioned by month.
+  Dedup on timestamp. Also fetch funding-rate history and mark-price candles.
+- Updater: `scripts/update_data.py` — one-time backfill, then incremental append from the
+  last stored timestamp per symbol×timeframe. Detect and log gaps.
+- Indicators are computed in Python at load time, never stored in raw files.
+
+## Analysis Layer
+
+- The **per-trade log is the centerpiece**: one row per trade with columns —
+  strategy, variant, timeframe, symbol, direction, entry/exit ts & px, stop, qty, notional,
+  3 PnL columns, MAE/MFE, session (Sydney/Tokyo/London/NewYork, UTC-defined, overlaps
+  flagged), weekday, month, month_start/end flag, event_day flag (from `config/events.yaml`),
+  is_oos flag.
+- All slicing (blanket / session / weekday×month / event-day / interactions) = filters over
+  this one table. Report conditional edges: P(win|A), P(win|B), P(win|A∧B) with sample sizes,
+  so interaction effects (e.g. "post-event AND Friday") are distinguishable from single factors.
+- Metrics priority: expectancy/trade → profit factor → max drawdown → win rate →
+  **trade count** → Sharpe. Always show trade count next to any metric.
+- Outputs: per-trade CSV/parquet, equity curves (PNG + HTML), master comparison table
+  (strategy × timeframe × symbol, IS vs OOS side by side).
+
+## Engine
+
+- Hand-rolled **event-driven** engine: iterate bars, signals on close, fills next-bar open
+  (with slippage), stops/TPs checked intrabar against H/L with conservative tie-break
+  (if a bar touches both stop and target, assume STOP hit first).
+- One shared engine + one `Strategy` interface. All 8+ strategies implement the same
+  interface. Never write per-strategy backtest loops.
+- vectorbt may be added LATER for parameter sweeps only, and any vectorbt result must be
+  reconciled against the event engine on a sample before trusted.
+
+## Repo Layout
+
+```
+crypto-backtest-strategy-builder/
+├── CLAUDE.md
+├── .env                # secrets — NEVER commit; read-only Delta key only
+├── config/             # fees, slippage, sizing, sessions, events.yaml
+├── data/raw/           # immutable parquet
+├── src/
+│   ├── data/           # delta client, updater, loaders
+│   ├── indicators/     # RSI, EMA, ATR, ... each with known-answer tests
+│   ├── engine/         # event-driven backtester, costs, sizing, margin
+│   ├── strategies/     # one module per strategy, common interface
+│   ├── analysis/       # trade-log slicing, conditional edges, OOS compare
+│   └── report/         # equity curves, comparison tables
+├── specs/              # plain-English strategy contracts (Phase 1 output)
+├── tests/
+└── scripts/            # update_data.py, run_backtest.py, run_matrix.py
+```
+
+## Workflow & Ops
+
+- Python 3.11+, `python-dotenv`, pandas, pyarrow, requests, pytest, matplotlib/plotly.
+- Trading API keys never enter this repo. Data work uses a read-only key at most.
+- Write unit tests alongside every module; run `pytest` before declaring a phase done.
+- Phase gates: do NOT advance phases without explicit user approval.
+  Phases: 0 scaffold → 1 strategy specs (specs only, no code) → 2 data layer →
+  3 engine → 4 strategies → 5 validation/OOS → 6 reporting/analysis →
+  7 T2 combinations → 8 T3 discovery. T2/T3 findings require OOS + min-sample to be reported.
+- Use subagents only for parallel READ work (e.g., analyzing the 8 Pine scripts
+  simultaneously). The engine and data layer are single-authored in the main session.
