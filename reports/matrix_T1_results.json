@@ -1,0 +1,3926 @@
+[
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "BTCUSD",
+    "timeframe": "5m",
+    "total_trades": 27,
+    "is": {
+      "count": 27,
+      "expectancy_net": -38.83319374541197,
+      "expectancy_gross": -33.11091045179583,
+      "return_pct_net": -104.84962311261232,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -1017.5779893240782,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 96.3,
+      "liquidation": 3.7
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 1.1
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "BTCUSD",
+    "timeframe": "15m",
+    "total_trades": 20,
+    "is": {
+      "count": 20,
+      "expectancy_net": -50.66294213294464,
+      "expectancy_gross": -45.254121823973186,
+      "return_pct_net": -101.32588426588929,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -957.0479569911143,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 95.0,
+      "liquidation": 5.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.37
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "BTCUSD",
+    "timeframe": "1h",
+    "total_trades": 20,
+    "is": {
+      "count": 20,
+      "expectancy_net": -50.37548913973327,
+      "expectancy_gross": -47.111971315260504,
+      "return_pct_net": -100.75097827946652,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -952.5555527137159,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 95.0,
+      "liquidation": 5.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.13
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "BTCUSD",
+    "timeframe": "4h",
+    "total_trades": 29,
+    "is": {
+      "count": 20,
+      "expectancy_net": -20.09826168978769,
+      "expectancy_gross": -18.445710259472825,
+      "return_pct_net": -40.19652337957538,
+      "win_rate": 10.0,
+      "profit_factor": 0.568228692303756,
+      "max_dd": -413.6167526363454,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 9,
+      "expectancy_net": -51.79645243592002,
+      "expectancy_gross": -49.99999999999997,
+      "return_pct_net": -46.61680719232801,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -413.32398471342265,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 93.1,
+      "signal": 6.9
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.09
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "BTCUSD",
+    "timeframe": "1d",
+    "total_trades": 8,
+    "is": {
+      "count": 5,
+      "expectancy_net": -50.862243955577576,
+      "expectancy_gross": -50.000000000000014,
+      "return_pct_net": -25.43112197778879,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -203.47913805900214,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 3,
+      "expectancy_net": 130.70530412453647,
+      "expectancy_gross": 131.32200778595458,
+      "return_pct_net": 39.21159123736094,
+      "win_rate": 33.33333333333333,
+      "profit_factor": 4.8844779034773635,
+      "max_dd": -100.94430245634544,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 87.5,
+      "signal": 12.5
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.03
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "ETHUSD",
+    "timeframe": "5m",
+    "total_trades": 25,
+    "is": {
+      "count": 25,
+      "expectancy_net": -40.32213184700511,
+      "expectancy_gross": -35.17403598320038,
+      "return_pct_net": -100.80532961751278,
+      "win_rate": 4.0,
+      "profit_factor": 0.16867439519555188,
+      "max_dd": -1167.8169793191896,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 96.0,
+      "liquidation": 4.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.99
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "ETHUSD",
+    "timeframe": "15m",
+    "total_trades": 36,
+    "is": {
+      "count": 36,
+      "expectancy_net": -28.28352130184227,
+      "expectancy_gross": -24.376171512105493,
+      "return_pct_net": -101.82067668663217,
+      "win_rate": 5.555555555555555,
+      "profit_factor": 0.4049908863198945,
+      "max_dd": -1657.2061259241314,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 83.3,
+      "signal": 5.6,
+      "liquidation": 11.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.4
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "ETHUSD",
+    "timeframe": "1h",
+    "total_trades": 81,
+    "is": {
+      "count": 67,
+      "expectancy_net": -5.0679235119603305,
+      "expectancy_gross": -2.904928179135602,
+      "return_pct_net": -33.955087530134215,
+      "win_rate": 10.44776119402985,
+      "profit_factor": 0.8914520543313376,
+      "max_dd": -1350.9161556073811,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 14,
+      "expectancy_net": -48.17305453767308,
+      "expectancy_gross": -45.829155010492364,
+      "return_pct_net": -67.44227635274231,
+      "win_rate": 7.142857142857142,
+      "profit_factor": 0.009343476614987918,
+      "max_dd": -629.3146185404805,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 90.1,
+      "signal": 8.6,
+      "liquidation": 1.2
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.24
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "ETHUSD",
+    "timeframe": "4h",
+    "total_trades": 21,
+    "is": {
+      "count": 21,
+      "expectancy_net": -48.65788183229003,
+      "expectancy_gross": -47.62031418982957,
+      "return_pct_net": -102.18155184780906,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -970.276448758372,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 95.2,
+      "liquidation": 4.8
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.06
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "ETHUSD",
+    "timeframe": "1d",
+    "total_trades": 10,
+    "is": {
+      "count": 7,
+      "expectancy_net": 4.901087078500785,
+      "expectancy_gross": 5.353505143574146,
+      "return_pct_net": 3.430760954950549,
+      "win_rate": 28.57142857142857,
+      "profit_factor": 1.1359582429869313,
+      "max_dd": -151.70566933013447,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 3,
+      "expectancy_net": -27.388714673145916,
+      "expectancy_gross": -27.03404868243119,
+      "return_pct_net": -8.216614401943776,
+      "win_rate": 33.33333333333333,
+      "profit_factor": 0.18343417299327996,
+      "max_dd": -50.308333333333394,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 50.0,
+      "signal": 20.0,
+      "native_stop": 20.0,
+      "backtest_end": 10.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.05
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "SOLUSD",
+    "timeframe": "5m",
+    "total_trades": 20,
+    "is": {
+      "count": 20,
+      "expectancy_net": -50.680086899676084,
+      "expectancy_gross": -46.303964235741624,
+      "return_pct_net": -101.36017379935218,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -968.3494970574553,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 95.0,
+      "liquidation": 5.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 1.0
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "SOLUSD",
+    "timeframe": "15m",
+    "total_trades": 47,
+    "is": {
+      "count": 47,
+      "expectancy_net": -21.50837342398829,
+      "expectancy_gross": -18.22276628440488,
+      "return_pct_net": -101.08935509274497,
+      "win_rate": 6.382978723404255,
+      "profit_factor": 0.5668172132561956,
+      "max_dd": -1332.5637132326108,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 93.6,
+      "signal": 4.3,
+      "liquidation": 2.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.4
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "SOLUSD",
+    "timeframe": "1h",
+    "total_trades": 32,
+    "is": {
+      "count": 32,
+      "expectancy_net": -31.745954050428207,
+      "expectancy_gross": -29.995587821108675,
+      "return_pct_net": -101.58705296137028,
+      "win_rate": 6.25,
+      "profit_factor": 0.3454785664124436,
+      "max_dd": -1188.8985675793801,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 93.8,
+      "signal": 3.1,
+      "liquidation": 3.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.14
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "SOLUSD",
+    "timeframe": "4h",
+    "total_trades": 19,
+    "is": {
+      "count": 14,
+      "expectancy_net": -50.96185833390526,
+      "expectancy_gross": -50.00000000000001,
+      "return_pct_net": -71.34660166746737,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -662.3582911542454,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 5,
+      "expectancy_net": 63.09483526079723,
+      "expectancy_gross": 64.1021870345285,
+      "return_pct_net": 31.547417630398616,
+      "win_rate": 40.0,
+      "profit_factor": 3.0614748791496096,
+      "max_dd": -50.96723428820815,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 89.5,
+      "signal": 10.5
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.08
+  },
+  {
+    "strategy": "btc_bot_rafaelzioni",
+    "symbol": "SOLUSD",
+    "timeframe": "1d",
+    "total_trades": 5,
+    "is": {
+      "count": 3,
+      "expectancy_net": 172.9484647122988,
+      "expectancy_gross": 173.33076326066774,
+      "return_pct_net": 51.884539413689645,
+      "win_rate": 66.66666666666666,
+      "profit_factor": 11.264532485690417,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 2,
+      "expectancy_net": 16.102284434780376,
+      "expectancy_gross": 16.474198133853314,
+      "return_pct_net": 3.2204568869560752,
+      "win_rate": 50.0,
+      "profit_factor": 1.640143823811047,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 20.0,
+      "signal": 40.0,
+      "native_stop": 20.0,
+      "backtest_end": 20.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.03
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "BTCUSD",
+    "timeframe": "5m",
+    "total_trades": 136,
+    "is": {
+      "count": 136,
+      "expectancy_net": -7.410914944245948,
+      "expectancy_gross": -1.1593649920643667,
+      "return_pct_net": -100.7884432417449,
+      "win_rate": 26.47058823529412,
+      "profit_factor": 0.4550003479713531,
+      "max_dd": -1051.1316252447937,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 74.3,
+      "fallback_stop": 25.0,
+      "liquidation": 0.7
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.93
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "BTCUSD",
+    "timeframe": "15m",
+    "total_trades": 332,
+    "is": {
+      "count": 332,
+      "expectancy_net": -3.030840544909863,
+      "expectancy_gross": 2.8013773198515586,
+      "return_pct_net": -100.62390609100744,
+      "win_rate": 31.32530120481928,
+      "profit_factor": 0.8273235680126626,
+      "max_dd": -1179.5205391003806,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 16.9,
+      "signal": 82.8,
+      "liquidation": 0.3
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.4
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "BTCUSD",
+    "timeframe": "1h",
+    "total_trades": 775,
+    "is": {
+      "count": 775,
+      "expectancy_net": -1.2992744513658687,
+      "expectancy_gross": 2.3751787572503287,
+      "return_pct_net": -100.69376998085482,
+      "win_rate": 32.25806451612903,
+      "profit_factor": 0.9424632831635048,
+      "max_dd": -1906.4573660604506,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 76.9,
+      "fallback_stop": 23.0,
+      "liquidation": 0.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.32
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "BTCUSD",
+    "timeframe": "4h",
+    "total_trades": 466,
+    "is": {
+      "count": 332,
+      "expectancy_net": 0.11777674246546986,
+      "expectancy_gross": 2.0435729195203503,
+      "return_pct_net": 3.9101878498535996,
+      "win_rate": 32.22891566265061,
+      "profit_factor": 1.005382566152337,
+      "max_dd": -705.3413175547078,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 134,
+      "expectancy_net": -0.8777629246943439,
+      "expectancy_gross": 0.9595439179087243,
+      "return_pct_net": -11.762023190904209,
+      "win_rate": 38.80597014925373,
+      "profit_factor": 0.9557025858521455,
+      "max_dd": -637.8794214220331,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "signal": 76.6,
+      "fallback_stop": 23.2,
+      "backtest_end": 0.2
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 0.13
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "BTCUSD",
+    "timeframe": "1d",
+    "total_trades": 76,
+    "is": {
+      "count": 59,
+      "expectancy_net": -2.7723159248990568,
+      "expectancy_gross": -2.0584420878756484,
+      "return_pct_net": -16.356663956904434,
+      "win_rate": 35.59322033898305,
+      "profit_factor": 0.868213461144854,
+      "max_dd": -541.4656852312754,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 17,
+      "expectancy_net": 20.753839272058045,
+      "expectancy_gross": 21.47189089050047,
+      "return_pct_net": 35.28152676249868,
+      "win_rate": 35.294117647058826,
+      "profit_factor": 2.4451152981796103,
+      "max_dd": -69.84132632487695,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 73.7,
+      "fallback_stop": 25.0,
+      "backtest_end": 1.3
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.03
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "ETHUSD",
+    "timeframe": "5m",
+    "total_trades": 167,
+    "is": {
+      "count": 167,
+      "expectancy_net": -6.05098254158953,
+      "expectancy_gross": 0.19998539826579867,
+      "return_pct_net": -101.05140844454516,
+      "win_rate": 28.74251497005988,
+      "profit_factor": 0.49145909409441696,
+      "max_dd": -1180.1623510213913,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 80.8,
+      "fallback_stop": 18.6,
+      "liquidation": 0.6
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.93
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "ETHUSD",
+    "timeframe": "15m",
+    "total_trades": 184,
+    "is": {
+      "count": 184,
+      "expectancy_net": -5.478393351589071,
+      "expectancy_gross": 0.24660876488567193,
+      "return_pct_net": -100.80243766923891,
+      "win_rate": 34.23913043478261,
+      "profit_factor": 0.7327291884488537,
+      "max_dd": -1017.1878891082558,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 23.9,
+      "signal": 75.5,
+      "liquidation": 0.5
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.33
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "ETHUSD",
+    "timeframe": "1h",
+    "total_trades": 689,
+    "is": {
+      "count": 689,
+      "expectancy_net": -1.5383057487239737,
+      "expectancy_gross": 1.4483492101795459,
+      "return_pct_net": -105.98926608708179,
+      "win_rate": 31.204644412191584,
+      "profit_factor": 0.932057978414511,
+      "max_dd": -2352.756186592394,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 24.1,
+      "signal": 75.8,
+      "liquidation": 0.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.26
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "ETHUSD",
+    "timeframe": "4h",
+    "total_trades": 418,
+    "is": {
+      "count": 286,
+      "expectancy_net": 7.845153493942746,
+      "expectancy_gross": 9.156003880043833,
+      "return_pct_net": 224.37138992676253,
+      "win_rate": 35.31468531468531,
+      "profit_factor": 1.3832473478656444,
+      "max_dd": -466.40234402749104,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 132,
+      "expectancy_net": 0.2308303056100095,
+      "expectancy_gross": 1.6570698232554657,
+      "return_pct_net": 3.0469600340521255,
+      "win_rate": 36.36363636363637,
+      "profit_factor": 1.0106614829742206,
+      "max_dd": -851.0618787652882,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 23.9,
+      "signal": 75.8,
+      "backtest_end": 0.2
+    },
+    "label": "CONSISTENT",
+    "elapsed_s": 0.11
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "ETHUSD",
+    "timeframe": "1d",
+    "total_trades": 70,
+    "is": {
+      "count": 51,
+      "expectancy_net": -1.2697615559113211,
+      "expectancy_gross": -0.7959211573051312,
+      "return_pct_net": -6.475783935147737,
+      "win_rate": 35.294117647058826,
+      "profit_factor": 0.9411260359201029,
+      "max_dd": -286.4459397491206,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 19,
+      "expectancy_net": 16.3018585940472,
+      "expectancy_gross": 16.79067471029017,
+      "return_pct_net": 30.97353132868968,
+      "win_rate": 42.10526315789473,
+      "profit_factor": 2.305578302478298,
+      "max_dd": -101.41285399121921,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 75.7,
+      "fallback_stop": 22.9,
+      "backtest_end": 1.4
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.03
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "SOLUSD",
+    "timeframe": "5m",
+    "total_trades": 843,
+    "is": {
+      "count": 843,
+      "expectancy_net": -1.1970513106585503,
+      "expectancy_gross": 4.259481811916201,
+      "return_pct_net": -100.91142548851579,
+      "win_rate": 34.04507710557533,
+      "profit_factor": 0.9400962379678914,
+      "max_dd": -2207.255319624901,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 18.4,
+      "signal": 81.5,
+      "liquidation": 0.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 1.07
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "SOLUSD",
+    "timeframe": "15m",
+    "total_trades": 369,
+    "is": {
+      "count": 369,
+      "expectancy_net": -2.731265140079179,
+      "expectancy_gross": 0.950899135061241,
+      "return_pct_net": -100.7836836689217,
+      "win_rate": 31.43631436314363,
+      "profit_factor": 0.8695235340756433,
+      "max_dd": -2000.550104436656,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 81.8,
+      "fallback_stop": 17.9,
+      "liquidation": 0.3
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.34
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "SOLUSD",
+    "timeframe": "1h",
+    "total_trades": 326,
+    "is": {
+      "count": 326,
+      "expectancy_net": -3.150234104234424,
+      "expectancy_gross": -1.0829971626789507,
+      "return_pct_net": -102.69763179804221,
+      "win_rate": 33.74233128834356,
+      "profit_factor": 0.8525285418475868,
+      "max_dd": -1833.5966477179763,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 79.1,
+      "fallback_stop": 20.6,
+      "liquidation": 0.3
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.13
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "SOLUSD",
+    "timeframe": "4h",
+    "total_trades": 391,
+    "is": {
+      "count": 266,
+      "expectancy_net": 5.435531544541771,
+      "expectancy_gross": 6.445014409024556,
+      "return_pct_net": 144.58513908481112,
+      "win_rate": 40.225563909774436,
+      "profit_factor": 1.281427456589933,
+      "max_dd": -622.109478919001,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 125,
+      "expectancy_net": -0.3814164107937886,
+      "expectancy_gross": 0.8745512612519799,
+      "return_pct_net": -4.767705134922357,
+      "win_rate": 40.8,
+      "profit_factor": 0.9819215491604486,
+      "max_dd": -924.3473157829367,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "signal": 78.5,
+      "fallback_stop": 21.2,
+      "backtest_end": 0.3
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 0.1
+  },
+  {
+    "strategy": "macd_custom_chrismoody",
+    "symbol": "SOLUSD",
+    "timeframe": "1d",
+    "total_trades": 55,
+    "is": {
+      "count": 41,
+      "expectancy_net": 0.32081199332520716,
+      "expectancy_gross": 0.7126282100653374,
+      "return_pct_net": 1.3153291726333494,
+      "win_rate": 46.34146341463415,
+      "profit_factor": 1.0179007464202616,
+      "max_dd": -242.77208636275998,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 14,
+      "expectancy_net": 23.474560319434676,
+      "expectancy_gross": 23.918491096224404,
+      "return_pct_net": 32.86438444720854,
+      "win_rate": 42.857142857142854,
+      "profit_factor": 3.1429365374684615,
+      "max_dd": -125.0551401154055,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 78.2,
+      "fallback_stop": 20.0,
+      "backtest_end": 1.8
+    },
+    "label": "OOS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.02
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "BTCUSD",
+    "timeframe": "5m",
+    "total_trades": 191,
+    "is": {
+      "count": 191,
+      "expectancy_net": -5.827056216598273,
+      "expectancy_gross": 0.42476320985475846,
+      "return_pct_net": -111.29677373702702,
+      "win_rate": 37.17277486910995,
+      "profit_factor": 0.5924300674772296,
+      "max_dd": -1181.6141380489566,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 60.7,
+      "signal": 37.2,
+      "liquidation": 2.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 2.04
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "BTCUSD",
+    "timeframe": "15m",
+    "total_trades": 88,
+    "is": {
+      "count": 88,
+      "expectancy_net": -12.184633802859112,
+      "expectancy_gross": -6.001987607740784,
+      "return_pct_net": -107.22477746516019,
+      "win_rate": 29.545454545454547,
+      "profit_factor": 0.5108719786113445,
+      "max_dd": -1323.689283238578,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 29.5,
+      "fallback_stop": 63.6,
+      "liquidation": 6.8
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.9
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "BTCUSD",
+    "timeframe": "1h",
+    "total_trades": 25,
+    "is": {
+      "count": 25,
+      "expectancy_net": -41.56567448618441,
+      "expectancy_gross": -38.5388085345129,
+      "return_pct_net": -103.91418621546104,
+      "win_rate": 8.0,
+      "profit_factor": 0.11188102365931332,
+      "max_dd": -987.1423542141522,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 88.0,
+      "signal": 8.0,
+      "liquidation": 4.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.27
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "BTCUSD",
+    "timeframe": "4h",
+    "total_trades": 65,
+    "is": {
+      "count": 65,
+      "expectancy_net": -15.468629337285591,
+      "expectancy_gross": -13.90534697025641,
+      "return_pct_net": -100.54609069235634,
+      "win_rate": 27.692307692307693,
+      "profit_factor": 0.5796425948028343,
+      "max_dd": -1149.0732456713806,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 70.8,
+      "signal": 27.7,
+      "liquidation": 1.5
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.63
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "BTCUSD",
+    "timeframe": "1d",
+    "total_trades": 32,
+    "is": {
+      "count": 19,
+      "expectancy_net": -5.5068959792721515,
+      "expectancy_gross": -4.810919848970857,
+      "return_pct_net": -10.463102360617087,
+      "win_rate": 36.84210526315789,
+      "profit_factor": 0.8283215591104709,
+      "max_dd": -457.58280136372264,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 13,
+      "expectancy_net": -3.843560050846382,
+      "expectancy_gross": -3.0681246400780284,
+      "return_pct_net": -4.996628066100296,
+      "win_rate": 30.76923076923077,
+      "profit_factor": 0.8906692123775626,
+      "max_dd": -303.9967268237381,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 65.6,
+      "signal": 34.4
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.31
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "ETHUSD",
+    "timeframe": "5m",
+    "total_trades": 165,
+    "is": {
+      "count": 165,
+      "expectancy_net": -6.21060691837319,
+      "expectancy_gross": 0.01002020779445486,
+      "return_pct_net": -102.47501415315764,
+      "win_rate": 35.75757575757576,
+      "profit_factor": 0.6308869253212123,
+      "max_dd": -1096.4137231916864,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 62.4,
+      "signal": 35.8,
+      "liquidation": 1.8
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 2.15
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "ETHUSD",
+    "timeframe": "15m",
+    "total_trades": 31,
+    "is": {
+      "count": 31,
+      "expectancy_net": -34.09037135058886,
+      "expectancy_gross": -28.41385791177319,
+      "return_pct_net": -105.68015118682548,
+      "win_rate": 6.451612903225806,
+      "profit_factor": 0.07916736013887465,
+      "max_dd": -1007.7032610707574,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 77.4,
+      "signal": 6.5,
+      "liquidation": 16.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.55
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "ETHUSD",
+    "timeframe": "1h",
+    "total_trades": 82,
+    "is": {
+      "count": 82,
+      "expectancy_net": -12.486063460294199,
+      "expectancy_gross": -10.150898261503068,
+      "return_pct_net": -102.38572037441244,
+      "win_rate": 29.268292682926827,
+      "profit_factor": 0.6619075349907584,
+      "max_dd": -1036.1006709627584,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 69.5,
+      "signal": 29.3,
+      "liquidation": 1.2
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.84
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "ETHUSD",
+    "timeframe": "4h",
+    "total_trades": 267,
+    "is": {
+      "count": 180,
+      "expectancy_net": 8.82077701160163,
+      "expectancy_gross": 10.14816024864073,
+      "return_pct_net": 158.7739862088293,
+      "win_rate": 41.66666666666667,
+      "profit_factor": 1.2946115194180676,
+      "max_dd": -1939.9827673248276,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 87,
+      "expectancy_net": -7.850358735579622,
+      "expectancy_gross": -6.4484225634320325,
+      "return_pct_net": -68.2981209995427,
+      "win_rate": 32.18390804597701,
+      "profit_factor": 0.7718122531835366,
+      "max_dd": -1321.7744060363539,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 61.0,
+      "signal": 38.6,
+      "backtest_end": 0.4
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 2.57
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "ETHUSD",
+    "timeframe": "1d",
+    "total_trades": 29,
+    "is": {
+      "count": 12,
+      "expectancy_net": -37.39291808122057,
+      "expectancy_gross": -36.95927810789712,
+      "return_pct_net": -44.87150169746469,
+      "win_rate": 8.333333333333332,
+      "profit_factor": 0.1913039295843899,
+      "max_dd": -504.5309274674428,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 17,
+      "expectancy_net": 7.270578568643373,
+      "expectancy_gross": 7.769019452676366,
+      "return_pct_net": 12.359983566693735,
+      "win_rate": 47.05882352941176,
+      "profit_factor": 1.2716249115985756,
+      "max_dd": -455.0386595232508,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 69.0,
+      "signal": 31.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.29
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "SOLUSD",
+    "timeframe": "5m",
+    "total_trades": 56,
+    "is": {
+      "count": 56,
+      "expectancy_net": -18.782387686599836,
+      "expectancy_gross": -12.987609508425823,
+      "return_pct_net": -105.18137104495908,
+      "win_rate": 25.0,
+      "profit_factor": 0.46804345809195896,
+      "max_dd": -1169.186797938109,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 69.6,
+      "signal": 25.0,
+      "liquidation": 5.4
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 1.09
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "SOLUSD",
+    "timeframe": "15m",
+    "total_trades": 31,
+    "is": {
+      "count": 31,
+      "expectancy_net": -33.756304057640754,
+      "expectancy_gross": -31.4305970418471,
+      "return_pct_net": -104.64454257868634,
+      "win_rate": 9.67741935483871,
+      "profit_factor": 0.2577856163085755,
+      "max_dd": -1276.4607553583644,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 9.7,
+      "fallback_stop": 74.2,
+      "liquidation": 16.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.53
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "SOLUSD",
+    "timeframe": "1h",
+    "total_trades": 1228,
+    "is": {
+      "count": 822,
+      "expectancy_net": 3.744120497337184,
+      "expectancy_gross": 5.965859684742194,
+      "return_pct_net": 307.76670488111654,
+      "win_rate": 39.17274939172749,
+      "profit_factor": 1.1177607318387521,
+      "max_dd": -2987.4460016676903,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 406,
+      "expectancy_net": -4.4716026990702185,
+      "expectancy_gross": -1.7593383280391581,
+      "return_pct_net": -181.54706958225088,
+      "win_rate": 31.03448275862069,
+      "profit_factor": 0.8770812115850881,
+      "max_dd": -2362.259346907904,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "signal": 36.4,
+      "fallback_stop": 63.5,
+      "backtest_end": 0.1
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 10.45
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "SOLUSD",
+    "timeframe": "4h",
+    "total_trades": 49,
+    "is": {
+      "count": 49,
+      "expectancy_net": -20.572646609480273,
+      "expectancy_gross": -19.52072829848108,
+      "return_pct_net": -100.80596838645334,
+      "win_rate": 24.489795918367346,
+      "profit_factor": 0.46193608243351886,
+      "max_dd": -1070.1601103688831,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 73.5,
+      "signal": 24.5,
+      "liquidation": 2.0
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.48
+  },
+  {
+    "strategy": "megalodon",
+    "symbol": "SOLUSD",
+    "timeframe": "1d",
+    "total_trades": 25,
+    "is": {
+      "count": 20,
+      "expectancy_net": 26.27909513009173,
+      "expectancy_gross": 26.692961524398925,
+      "return_pct_net": 52.55819026018346,
+      "win_rate": 55.00000000000001,
+      "profit_factor": 2.157278103787311,
+      "max_dd": -353.4018449608168,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 5,
+      "expectancy_net": -50.4570852450687,
+      "expectancy_gross": -49.999999999999986,
+      "return_pct_net": -25.22854262253435,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -202.02703234364128,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 44.0,
+      "fallback_stop": 56.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.26
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "BTCUSD",
+    "timeframe": "5m",
+    "total_trades": 665,
+    "is": {
+      "count": 665,
+      "expectancy_net": -1.513766302690344,
+      "expectancy_gross": 4.6616688563296025,
+      "return_pct_net": -100.66545912890787,
+      "win_rate": 14.135338345864662,
+      "profit_factor": 0.9429722778101842,
+      "max_dd": -3369.214977616006,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 16.7,
+      "fallback_stop": 83.2,
+      "liquidation": 0.2
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 2.24
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "BTCUSD",
+    "timeframe": "15m",
+    "total_trades": 328,
+    "is": {
+      "count": 328,
+      "expectancy_net": -3.0704781869466067,
+      "expectancy_gross": 2.716363783374775,
+      "return_pct_net": -100.71168453184869,
+      "win_rate": 14.02439024390244,
+      "profit_factor": 0.921399615762985,
+      "max_dd": -2707.1144365193586,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 84.1,
+      "signal": 15.5,
+      "liquidation": 0.3
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.77
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "BTCUSD",
+    "timeframe": "1h",
+    "total_trades": 124,
+    "is": {
+      "count": 91,
+      "expectancy_net": 28.627675206882465,
+      "expectancy_gross": 32.68148581251239,
+      "return_pct_net": 260.51184438263044,
+      "win_rate": 15.384615384615385,
+      "profit_factor": 1.6547653260480613,
+      "max_dd": -879.0725820694734,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 33,
+      "expectancy_net": 41.095851176170186,
+      "expectancy_gross": 45.14216021955315,
+      "return_pct_net": 135.61630888136162,
+      "win_rate": 12.121212121212121,
+      "profit_factor": 1.8680426562129735,
+      "max_dd": -752.0075074895985,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 81.5,
+      "signal": 18.5
+    },
+    "label": "CONSISTENT",
+    "elapsed_s": 0.22
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "BTCUSD",
+    "timeframe": "4h",
+    "total_trades": 32,
+    "is": {
+      "count": 22,
+      "expectancy_net": -7.1388778277107185,
+      "expectancy_gross": -5.369361041704618,
+      "return_pct_net": -15.70553122096358,
+      "win_rate": 9.090909090909092,
+      "profit_factor": 0.8384287250379451,
+      "max_dd": -495.6819120092339,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 10,
+      "expectancy_net": -12.166260125735695,
+      "expectancy_gross": -10.336754873089387,
+      "return_pct_net": -12.166260125735695,
+      "win_rate": 20.0,
+      "profit_factor": 0.7070821968315351,
+      "max_dd": -206.6940707664835,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 81.2,
+      "signal": 18.8
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.06
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "BTCUSD",
+    "timeframe": "1d",
+    "total_trades": 6,
+    "is": {
+      "count": 3,
+      "expectancy_net": -23.873497307237702,
+      "expectancy_gross": -23.10934379686563,
+      "return_pct_net": -7.162049192171311,
+      "win_rate": 33.33333333333333,
+      "profit_factor": 0.2946498368271354,
+      "max_dd": -50.902056639642296,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 3,
+      "expectancy_net": 15.183878527802513,
+      "expectancy_gross": 15.96172506543978,
+      "return_pct_net": 4.5551635583407535,
+      "win_rate": 33.33333333333333,
+      "profit_factor": 1.5536311868856214,
+      "max_dd": -31.153432741206416,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 50.0,
+      "signal": 16.7,
+      "backtest_end": 33.3
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.03
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "ETHUSD",
+    "timeframe": "5m",
+    "total_trades": 80,
+    "is": {
+      "count": 80,
+      "expectancy_net": -12.630526519800743,
+      "expectancy_gross": -6.5987876098064575,
+      "return_pct_net": -101.04421215840593,
+      "win_rate": 10.0,
+      "profit_factor": 0.6266428373806128,
+      "max_dd": -1134.0781797769914,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 87.5,
+      "signal": 11.2,
+      "liquidation": 1.2
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 1.02
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "ETHUSD",
+    "timeframe": "15m",
+    "total_trades": 490,
+    "is": {
+      "count": 344,
+      "expectancy_net": 12.897121569657012,
+      "expectancy_gross": 17.88488184112837,
+      "return_pct_net": 443.6609819962012,
+      "win_rate": 15.406976744186046,
+      "profit_factor": 1.3018840154995548,
+      "max_dd": -1875.7566356383759,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 146,
+      "expectancy_net": -1.9785290519881895,
+      "expectancy_gross": 2.9430086876849746,
+      "return_pct_net": -28.886524159027566,
+      "win_rate": 14.383561643835616,
+      "profit_factor": 0.95318219724918,
+      "max_dd": -1953.6326421642007,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 81.2,
+      "signal": 18.8
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 1.23
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "ETHUSD",
+    "timeframe": "1h",
+    "total_trades": 120,
+    "is": {
+      "count": 85,
+      "expectancy_net": 63.994523673634106,
+      "expectancy_gross": 66.74681685357984,
+      "return_pct_net": 543.9534512258898,
+      "win_rate": 27.058823529411764,
+      "profit_factor": 2.664662035158813,
+      "max_dd": -653.3060075259659,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 35,
+      "expectancy_net": 5.7515391236396445,
+      "expectancy_gross": 8.591754327813442,
+      "return_pct_net": 20.130386932738755,
+      "win_rate": 14.285714285714285,
+      "profit_factor": 1.1267920333804584,
+      "max_dd": -793.4376806843056,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 76.7,
+      "signal": 22.5,
+      "backtest_end": 0.8
+    },
+    "label": "CONSISTENT",
+    "elapsed_s": 0.22
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "ETHUSD",
+    "timeframe": "4h",
+    "total_trades": 29,
+    "is": {
+      "count": 23,
+      "expectancy_net": 11.276905298506463,
+      "expectancy_gross": 12.470704619023492,
+      "return_pct_net": 25.93688218656487,
+      "win_rate": 21.73913043478261,
+      "profit_factor": 1.293709458542726,
+      "max_dd": -321.86723964706334,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 6,
+      "expectancy_net": 61.42015777317363,
+      "expectancy_gross": 62.60650235289496,
+      "return_pct_net": 36.852094663904175,
+      "win_rate": 33.33333333333333,
+      "profit_factor": 2.8029243017368284,
+      "max_dd": -102.7276398818633,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 72.4,
+      "signal": 24.1,
+      "backtest_end": 3.4
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.06
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "ETHUSD",
+    "timeframe": "1d",
+    "total_trades": 6,
+    "is": {
+      "count": 4,
+      "expectancy_net": -50.42840743851822,
+      "expectancy_gross": -50.000000000000014,
+      "return_pct_net": -20.171362975407288,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -151.2773937966034,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 2,
+      "expectancy_net": 28.15805225089708,
+      "expectancy_gross": 28.546771416087207,
+      "return_pct_net": 5.631610450179416,
+      "win_rate": 50.0,
+      "profit_factor": 2.1162981383154533,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 83.3,
+      "backtest_end": 16.7
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.02
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "SOLUSD",
+    "timeframe": "5m",
+    "total_trades": 68,
+    "is": {
+      "count": 68,
+      "expectancy_net": -14.871874930136062,
+      "expectancy_gross": -9.41228528173896,
+      "return_pct_net": -101.12874952492523,
+      "win_rate": 14.705882352941178,
+      "profit_factor": 0.6497176953492275,
+      "max_dd": -1063.2857579913557,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 82.4,
+      "signal": 16.2,
+      "liquidation": 1.5
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.92
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "SOLUSD",
+    "timeframe": "15m",
+    "total_trades": 241,
+    "is": {
+      "count": 241,
+      "expectancy_net": -4.1773583939085395,
+      "expectancy_gross": 0.05477856333007563,
+      "return_pct_net": -100.67433729319579,
+      "win_rate": 16.182572614107883,
+      "profit_factor": 0.9047708767267981,
+      "max_dd": -2464.918575218743,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 81.7,
+      "signal": 17.8,
+      "liquidation": 0.4
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.59
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "SOLUSD",
+    "timeframe": "1h",
+    "total_trades": 32,
+    "is": {
+      "count": 32,
+      "expectancy_net": -31.372014239426658,
+      "expectancy_gross": -29.20958508966264,
+      "return_pct_net": -100.3904455661653,
+      "win_rate": 12.5,
+      "profit_factor": 0.2798240862640627,
+      "max_dd": -951.9959978798427,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 81.2,
+      "signal": 15.6,
+      "liquidation": 3.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.11
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "SOLUSD",
+    "timeframe": "4h",
+    "total_trades": 23,
+    "is": {
+      "count": 20,
+      "expectancy_net": -45.54539324342543,
+      "expectancy_gross": -44.575989079703575,
+      "return_pct_net": -91.09078648685086,
+      "win_rate": 5.0,
+      "profit_factor": 0.04122143191016933,
+      "max_dd": -899.096833979938,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 3,
+      "expectancy_net": -36.249351210390536,
+      "expectancy_gross": -35.24735341860134,
+      "return_pct_net": -10.874805363117162,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -57.81820930128845,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 82.6,
+      "signal": 13.0,
+      "liquidation": 4.3
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.05
+  },
+  {
+    "strategy": "smart_money_concepts_luxalgo",
+    "symbol": "SOLUSD",
+    "timeframe": "1d",
+    "total_trades": 5,
+    "is": {
+      "count": 3,
+      "expectancy_net": -50.41902337564247,
+      "expectancy_gross": -49.99999999999999,
+      "return_pct_net": -15.125707012692741,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -100.79693378827983,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 2,
+      "expectancy_net": -50.39508482882991,
+      "expectancy_gross": -50.00000000000002,
+      "return_pct_net": -10.079016965765982,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -50.419341535838385,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 100.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.02
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "BTCUSD",
+    "timeframe": "5m",
+    "total_trades": 109,
+    "is": {
+      "count": 109,
+      "expectancy_net": -9.249145984127331,
+      "expectancy_gross": -3.0006538568147807,
+      "return_pct_net": -100.81569122698791,
+      "win_rate": 23.853211009174313,
+      "profit_factor": 0.42999255674738485,
+      "max_dd": -969.9817546224568,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 55.0,
+      "signal": 44.0,
+      "liquidation": 0.9
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 1.05
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "BTCUSD",
+    "timeframe": "15m",
+    "total_trades": 79,
+    "is": {
+      "count": 79,
+      "expectancy_net": -12.86937087851162,
+      "expectancy_gross": -7.0916340133752005,
+      "return_pct_net": -101.6680299402418,
+      "win_rate": 17.72151898734177,
+      "profit_factor": 0.5919290451085455,
+      "max_dd": -1236.4205011548765,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 34.2,
+      "fallback_stop": 64.6,
+      "liquidation": 1.3
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.37
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "BTCUSD",
+    "timeframe": "1h",
+    "total_trades": 528,
+    "is": {
+      "count": 366,
+      "expectancy_net": 1.6620102902428253,
+      "expectancy_gross": 5.616618742076584,
+      "return_pct_net": 60.8295766228874,
+      "win_rate": 28.96174863387978,
+      "profit_factor": 1.0489970680176894,
+      "max_dd": -1956.962872686727,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 162,
+      "expectancy_net": -1.3027606231773192,
+      "expectancy_gross": 2.6353514651275356,
+      "return_pct_net": -21.10472209547257,
+      "win_rate": 29.01234567901235,
+      "profit_factor": 0.9603086803812302,
+      "max_dd": -1154.5807784445674,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 54.9,
+      "signal": 44.9,
+      "backtest_end": 0.2
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 0.42
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "BTCUSD",
+    "timeframe": "4h",
+    "total_trades": 130,
+    "is": {
+      "count": 88,
+      "expectancy_net": 13.163635682081928,
+      "expectancy_gross": 15.023853949675924,
+      "return_pct_net": 115.83999400232096,
+      "win_rate": 38.63636363636363,
+      "profit_factor": 1.4832767196914767,
+      "max_dd": -518.9057150002457,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 42,
+      "expectancy_net": 5.172554239407747,
+      "expectancy_gross": 7.111459302491879,
+      "return_pct_net": 21.724727805512536,
+      "win_rate": 33.33333333333333,
+      "profit_factor": 1.1712401580191012,
+      "max_dd": -640.3136672674434,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 47.7,
+      "signal": 51.5,
+      "backtest_end": 0.8
+    },
+    "label": "CONSISTENT",
+    "elapsed_s": 0.07
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "BTCUSD",
+    "timeframe": "1d",
+    "total_trades": 27,
+    "is": {
+      "count": 19,
+      "expectancy_net": 1.810132934655298,
+      "expectancy_gross": 2.50304208955702,
+      "return_pct_net": 3.4392525758450656,
+      "win_rate": 21.052631578947366,
+      "profit_factor": 1.0520311824195558,
+      "max_dd": -284.37799256806227,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 8,
+      "expectancy_net": 28.37400465328782,
+      "expectancy_gross": 29.145195600465698,
+      "return_pct_net": 22.69920372263026,
+      "win_rate": 50.0,
+      "profit_factor": 2.1173484899551855,
+      "max_dd": -101.09200969988342,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 55.6,
+      "signal": 40.7,
+      "backtest_end": 3.7
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.03
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "ETHUSD",
+    "timeframe": "5m",
+    "total_trades": 184,
+    "is": {
+      "count": 184,
+      "expectancy_net": -5.473037809525208,
+      "expectancy_gross": 0.7377094591935274,
+      "return_pct_net": -100.70389569526384,
+      "win_rate": 30.434782608695656,
+      "profit_factor": 0.7149900476488344,
+      "max_dd": -1096.037064289237,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 48.4,
+      "fallback_stop": 51.1,
+      "liquidation": 0.5
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 1.01
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "ETHUSD",
+    "timeframe": "15m",
+    "total_trades": 1873,
+    "is": {
+      "count": 1312,
+      "expectancy_net": 3.7372148451078786,
+      "expectancy_gross": 8.9324801561214,
+      "return_pct_net": 490.32258767815364,
+      "win_rate": 28.734756097560975,
+      "profit_factor": 1.1211167629989032,
+      "max_dd": -2852.7724174202285,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 561,
+      "expectancy_net": -6.862065923000144,
+      "expectancy_gross": -1.6387099208527791,
+      "return_pct_net": -384.9618982803081,
+      "win_rate": 25.311942959001783,
+      "profit_factor": 0.7909786301272703,
+      "max_dd": -5146.167767626358,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 55.5,
+      "signal": 44.5,
+      "backtest_end": 0.1
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 3.68
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "ETHUSD",
+    "timeframe": "1h",
+    "total_trades": 166,
+    "is": {
+      "count": 166,
+      "expectancy_net": -6.079591085833246,
+      "expectancy_gross": -3.1539370335179453,
+      "return_pct_net": -100.92121202483189,
+      "win_rate": 28.313253012048197,
+      "profit_factor": 0.8220462739345497,
+      "max_dd": -1332.3402131913679,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 58.4,
+      "signal": 41.0,
+      "liquidation": 0.6
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.14
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "ETHUSD",
+    "timeframe": "4h",
+    "total_trades": 122,
+    "is": {
+      "count": 82,
+      "expectancy_net": -2.169529509628378,
+      "expectancy_gross": -0.8800406115832581,
+      "return_pct_net": -17.790141978952697,
+      "win_rate": 30.48780487804878,
+      "profit_factor": 0.930985898305739,
+      "max_dd": -714.9061298620428,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 40,
+      "expectancy_net": 4.477980498721065,
+      "expectancy_gross": 5.894291350192989,
+      "return_pct_net": 17.91192199488426,
+      "win_rate": 30.0,
+      "profit_factor": 1.1357792278091807,
+      "max_dd": -434.43107326767904,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 53.3,
+      "signal": 45.9,
+      "backtest_end": 0.8
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.06
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "ETHUSD",
+    "timeframe": "1d",
+    "total_trades": 21,
+    "is": {
+      "count": 17,
+      "expectancy_net": 3.4112640786735042,
+      "expectancy_gross": 3.937162190890928,
+      "return_pct_net": 5.799148933744957,
+      "win_rate": 35.294117647058826,
+      "profit_factor": 1.1094473148468158,
+      "max_dd": -272.0860734675914,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 4,
+      "expectancy_net": 41.42929811483468,
+      "expectancy_gross": 41.992383968817315,
+      "return_pct_net": 16.57171924593387,
+      "win_rate": 50.0,
+      "profit_factor": 2.638645872815884,
+      "max_dd": -50.43894480986796,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 57.1,
+      "signal": 38.1,
+      "backtest_end": 4.8
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.02
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "SOLUSD",
+    "timeframe": "5m",
+    "total_trades": 135,
+    "is": {
+      "count": 135,
+      "expectancy_net": -7.53469956340847,
+      "expectancy_gross": -2.411400537891252,
+      "return_pct_net": -101.71844410601435,
+      "win_rate": 26.666666666666668,
+      "profit_factor": 0.7677286086360663,
+      "max_dd": -1631.3715773082147,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 52.6,
+      "signal": 46.7,
+      "liquidation": 0.7
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.9
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "SOLUSD",
+    "timeframe": "15m",
+    "total_trades": 519,
+    "is": {
+      "count": 519,
+      "expectancy_net": -1.949212228671315,
+      "expectancy_gross": 2.484376481850146,
+      "return_pct_net": -101.16411466804125,
+      "win_rate": 29.09441233140655,
+      "profit_factor": 0.9420703420686078,
+      "max_dd": -3326.972370253825,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 44.5,
+      "fallback_stop": 55.3,
+      "liquidation": 0.2
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.59
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "SOLUSD",
+    "timeframe": "1h",
+    "total_trades": 495,
+    "is": {
+      "count": 333,
+      "expectancy_net": 2.95985540841175,
+      "expectancy_gross": 5.07861975643073,
+      "return_pct_net": 98.56318510011126,
+      "win_rate": 28.82882882882883,
+      "profit_factor": 1.0929410959511916,
+      "max_dd": -1098.9006695179978,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 162,
+      "expectancy_net": -1.7909252498542934,
+      "expectancy_gross": 0.8788979406432593,
+      "return_pct_net": -29.012989047639554,
+      "win_rate": 29.629629629629626,
+      "profit_factor": 0.9461014639504322,
+      "max_dd": -1355.9355567207563,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "signal": 46.7,
+      "fallback_stop": 53.1,
+      "backtest_end": 0.2
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 0.35
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "SOLUSD",
+    "timeframe": "4h",
+    "total_trades": 116,
+    "is": {
+      "count": 77,
+      "expectancy_net": 11.440977009132876,
+      "expectancy_gross": 12.461396902493673,
+      "return_pct_net": 88.09552297032315,
+      "win_rate": 36.36363636363637,
+      "profit_factor": 1.4244987003330092,
+      "max_dd": -349.5584517555461,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 39,
+      "expectancy_net": -8.83191678981707,
+      "expectancy_gross": -7.661687991300456,
+      "return_pct_net": -34.44447548028657,
+      "win_rate": 20.51282051282051,
+      "profit_factor": 0.749147076210507,
+      "max_dd": -527.1488364179415,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "signal": 46.6,
+      "fallback_stop": 52.6,
+      "backtest_end": 0.9
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 0.06
+  },
+  {
+    "strategy": "supertrend",
+    "symbol": "SOLUSD",
+    "timeframe": "1d",
+    "total_trades": 20,
+    "is": {
+      "count": 13,
+      "expectancy_net": -16.52463880962871,
+      "expectancy_gross": -16.121784297006464,
+      "return_pct_net": -21.48203045251732,
+      "win_rate": 23.076923076923077,
+      "profit_factor": 0.3738887907417742,
+      "max_dd": -202.29969169856884,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 7,
+      "expectancy_net": -0.5742521352673415,
+      "expectancy_gross": -0.06084144448030975,
+      "return_pct_net": -0.4019764946871391,
+      "win_rate": 42.857142857142854,
+      "profit_factor": 0.9801127097651617,
+      "max_dd": -151.56648806884812,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 45.0,
+      "fallback_stop": 50.0,
+      "backtest_end": 5.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.02
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "BTCUSD",
+    "timeframe": "5m",
+    "total_trades": 91,
+    "is": {
+      "count": 91,
+      "expectancy_net": -11.109950278789363,
+      "expectancy_gross": -4.965912792893681,
+      "return_pct_net": -101.10054753698321,
+      "win_rate": 9.89010989010989,
+      "profit_factor": 0.5370469918622689,
+      "max_dd": -1263.2899529246124,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 84.6,
+      "signal": 14.3,
+      "liquidation": 1.1
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 1.06
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "BTCUSD",
+    "timeframe": "15m",
+    "total_trades": 52,
+    "is": {
+      "count": 52,
+      "expectancy_net": -19.696598183340026,
+      "expectancy_gross": -13.70313837130368,
+      "return_pct_net": -102.42231055336812,
+      "win_rate": 11.538461538461538,
+      "profit_factor": 0.47127360738809143,
+      "max_dd": -1066.9320082379008,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 84.6,
+      "signal": 13.5,
+      "liquidation": 1.9
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.39
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "BTCUSD",
+    "timeframe": "1h",
+    "total_trades": 160,
+    "is": {
+      "count": 117,
+      "expectancy_net": 15.789592061728648,
+      "expectancy_gross": 19.77595285834787,
+      "return_pct_net": 184.7382271222252,
+      "win_rate": 14.529914529914532,
+      "profit_factor": 1.3582420775258974,
+      "max_dd": -1434.5827422384,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 43,
+      "expectancy_net": -19.337547300739253,
+      "expectancy_gross": -15.235762216239202,
+      "return_pct_net": -83.15145339317878,
+      "win_rate": 11.627906976744185,
+      "profit_factor": 0.5754849553533856,
+      "max_dd": -1479.224450268421,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 81.9,
+      "signal": 17.5,
+      "backtest_end": 0.6
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 0.23
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "BTCUSD",
+    "timeframe": "4h",
+    "total_trades": 33,
+    "is": {
+      "count": 25,
+      "expectancy_net": 22.836768634533065,
+      "expectancy_gross": 24.712637684390906,
+      "return_pct_net": 57.09192158633266,
+      "win_rate": 16.0,
+      "profit_factor": 1.544140694262379,
+      "max_dd": -591.5739860914182,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 8,
+      "expectancy_net": 68.72432150204632,
+      "expectancy_gross": 70.77804269534992,
+      "return_pct_net": 54.97945720163706,
+      "win_rate": 25.0,
+      "profit_factor": 2.755960758168784,
+      "max_dd": -156.54503200653426,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 75.8,
+      "signal": 24.2
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.06
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "BTCUSD",
+    "timeframe": "1d",
+    "total_trades": 8,
+    "is": {
+      "count": 4,
+      "expectancy_net": 41.44077198843303,
+      "expectancy_gross": 42.142981657321144,
+      "return_pct_net": 16.576308795373212,
+      "win_rate": 50.0,
+      "profit_factor": 2.638620656534569,
+      "max_dd": -101.160135686496,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 4,
+      "expectancy_net": 76.5426262511345,
+      "expectancy_gross": 77.4121057084626,
+      "return_pct_net": 30.617050500453797,
+      "win_rate": 50.0,
+      "profit_factor": 4.008102310347644,
+      "max_dd": -50.63614489342581,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 25.0,
+      "fallback_stop": 50.0,
+      "backtest_end": 25.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.03
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "ETHUSD",
+    "timeframe": "5m",
+    "total_trades": 55,
+    "is": {
+      "count": 55,
+      "expectancy_net": -18.91465621398213,
+      "expectancy_gross": -12.735930075309756,
+      "return_pct_net": -104.03060917690172,
+      "win_rate": 7.2727272727272725,
+      "profit_factor": 0.32261750913800813,
+      "max_dd": -1033.7642041997387,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 89.1,
+      "signal": 9.1,
+      "liquidation": 1.8
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.99
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "ETHUSD",
+    "timeframe": "15m",
+    "total_trades": 597,
+    "is": {
+      "count": 417,
+      "expectancy_net": 17.10321827884193,
+      "expectancy_gross": 22.35903959095413,
+      "return_pct_net": 713.2042022277085,
+      "win_rate": 17.026378896882495,
+      "profit_factor": 1.4250615591478244,
+      "max_dd": -4247.407013334312,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 180,
+      "expectancy_net": -11.884592929818847,
+      "expectancy_gross": -6.579379761914257,
+      "return_pct_net": -213.92267273673923,
+      "win_rate": 16.666666666666664,
+      "profit_factor": 0.7014836760961515,
+      "max_dd": -2890.4681913111444,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 78.6,
+      "signal": 21.4
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 1.38
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "ETHUSD",
+    "timeframe": "1h",
+    "total_trades": 170,
+    "is": {
+      "count": 114,
+      "expectancy_net": 22.849107671806767,
+      "expectancy_gross": 25.61802312617794,
+      "return_pct_net": 260.47982745859713,
+      "win_rate": 20.175438596491226,
+      "profit_factor": 1.5731711074343426,
+      "max_dd": -1067.9233148477342,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 56,
+      "expectancy_net": 65.68191208333776,
+      "expectancy_gross": 68.77884571190727,
+      "return_pct_net": 367.81870766669147,
+      "win_rate": 19.642857142857142,
+      "profit_factor": 2.6411667800709635,
+      "max_dd": -547.7369601716928,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 72.9,
+      "signal": 27.1
+    },
+    "label": "CONSISTENT",
+    "elapsed_s": 0.24
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "ETHUSD",
+    "timeframe": "4h",
+    "total_trades": 44,
+    "is": {
+      "count": 28,
+      "expectancy_net": -4.860015911113097,
+      "expectancy_gross": -3.5235484552954097,
+      "return_pct_net": -13.608044551116672,
+      "win_rate": 17.857142857142858,
+      "profit_factor": 0.8798664822198815,
+      "max_dd": -468.11713660406247,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 16,
+      "expectancy_net": 39.516709995926476,
+      "expectancy_gross": 41.13190874965015,
+      "return_pct_net": 63.226735993482365,
+      "win_rate": 18.75,
+      "profit_factor": 1.9419549371590656,
+      "max_dd": -311.425065400952,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 79.5,
+      "signal": 18.2,
+      "backtest_end": 2.3
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.07
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "ETHUSD",
+    "timeframe": "1d",
+    "total_trades": 5,
+    "is": {
+      "count": 4,
+      "expectancy_net": -26.283659629330486,
+      "expectancy_gross": -25.780265395982475,
+      "return_pct_net": -10.513463851732196,
+      "win_rate": 25.0,
+      "profit_factor": 0.30570430271666355,
+      "max_dd": -100.91547530706168,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 1,
+      "expectancy_net": 112.37560621725984,
+      "expectancy_gross": 112.97746907036753,
+      "return_pct_net": 11.237560621725983,
+      "win_rate": 100.0,
+      "profit_factor": Infinity,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 60.0,
+      "signal": 20.0,
+      "backtest_end": 20.0
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.02
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "SOLUSD",
+    "timeframe": "5m",
+    "total_trades": 164,
+    "is": {
+      "count": 164,
+      "expectancy_net": -6.187850088115755,
+      "expectancy_gross": -0.41566493253643333,
+      "return_pct_net": -101.48074144509837,
+      "win_rate": 17.073170731707318,
+      "profit_factor": 0.8232966794893954,
+      "max_dd": -1803.319313646206,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 75.6,
+      "signal": 23.8,
+      "liquidation": 0.6
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 1.0
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "SOLUSD",
+    "timeframe": "15m",
+    "total_trades": 54,
+    "is": {
+      "count": 54,
+      "expectancy_net": -18.82233243077228,
+      "expectancy_gross": -14.551678540891418,
+      "return_pct_net": -101.64059512617033,
+      "win_rate": 16.666666666666664,
+      "profit_factor": 0.5512529680018508,
+      "max_dd": -1236.735007642028,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 77.8,
+      "signal": 20.4,
+      "liquidation": 1.9
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.35
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "SOLUSD",
+    "timeframe": "1h",
+    "total_trades": 100,
+    "is": {
+      "count": 89,
+      "expectancy_net": -8.423890363985,
+      "expectancy_gross": -6.289082190387289,
+      "return_pct_net": -74.9726242394665,
+      "win_rate": 12.359550561797752,
+      "profit_factor": 0.8106299756856513,
+      "max_dd": -1323.3232118736269,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 11,
+      "expectancy_net": -25.73447655742067,
+      "expectancy_gross": -23.912810535323562,
+      "return_pct_net": -28.30792421316274,
+      "win_rate": 9.090909090909092,
+      "profit_factor": 0.40098351536862337,
+      "max_dd": -420.96011701195334,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 82.0,
+      "signal": 17.0,
+      "liquidation": 1.0
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.16
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "SOLUSD",
+    "timeframe": "4h",
+    "total_trades": 35,
+    "is": {
+      "count": 24,
+      "expectancy_net": -16.180882747899677,
+      "expectancy_gross": -15.055343494600736,
+      "return_pct_net": -38.83411859495922,
+      "win_rate": 12.5,
+      "profit_factor": 0.6232990072833215,
+      "max_dd": -510.89878523967093,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 11,
+      "expectancy_net": -5.058423789741678,
+      "expectancy_gross": -3.762019337580085,
+      "return_pct_net": -5.564266168715845,
+      "win_rate": 9.090909090909092,
+      "profit_factor": 0.8873247747954681,
+      "max_dd": -238.4613094960581,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 82.9,
+      "signal": 17.1
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.05
+  },
+  {
+    "strategy": "dynamic_rr_btc15m",
+    "symbol": "SOLUSD",
+    "timeframe": "1d",
+    "total_trades": 6,
+    "is": {
+      "count": 6,
+      "expectancy_net": 2.32984650599983,
+      "expectancy_gross": 2.727886042361154,
+      "return_pct_net": 1.3979079035998978,
+      "win_rate": 33.33333333333333,
+      "profit_factor": 1.069319372516283,
+      "max_dd": -151.26043419098085,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 66.7,
+      "signal": 16.7,
+      "backtest_end": 16.7
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.02
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "BTCUSD",
+    "timeframe": "5m",
+    "total_trades": 202,
+    "is": {
+      "count": 202,
+      "expectancy_net": -5.001685630440059,
+      "expectancy_gross": 1.2339195785597825,
+      "return_pct_net": -101.03404973488921,
+      "win_rate": 25.742574257425744,
+      "profit_factor": 0.7293750022372711,
+      "max_dd": -1486.1308258573342,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 60.9,
+      "signal": 38.6,
+      "liquidation": 0.5
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 1.18
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "BTCUSD",
+    "timeframe": "15m",
+    "total_trades": 137,
+    "is": {
+      "count": 137,
+      "expectancy_net": -7.409563759959069,
+      "expectancy_gross": -1.4947266474364436,
+      "return_pct_net": -101.51102351143926,
+      "win_rate": 20.437956204379564,
+      "profit_factor": 0.7699516643231393,
+      "max_dd": -1685.3858518326676,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 67.2,
+      "signal": 32.1,
+      "liquidation": 0.7
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.47
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "BTCUSD",
+    "timeframe": "1h",
+    "total_trades": 120,
+    "is": {
+      "count": 120,
+      "expectancy_net": -9.036600630542548,
+      "expectancy_gross": -5.60719175187393,
+      "return_pct_net": -108.43920756651058,
+      "win_rate": 20.833333333333336,
+      "profit_factor": 0.7570151796015334,
+      "max_dd": -2136.495567144165,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 65.0,
+      "signal": 34.2,
+      "liquidation": 0.8
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.21
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "BTCUSD",
+    "timeframe": "4h",
+    "total_trades": 190,
+    "is": {
+      "count": 128,
+      "expectancy_net": 13.519990385619202,
+      "expectancy_gross": 15.542004242169883,
+      "return_pct_net": 173.0558769359258,
+      "win_rate": 25.0,
+      "profit_factor": 1.358077014111363,
+      "max_dd": -2000.779908526043,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 62,
+      "expectancy_net": 9.067929888297591,
+      "expectancy_gross": 10.933371232412753,
+      "return_pct_net": 56.22116530744506,
+      "win_rate": 24.193548387096776,
+      "profit_factor": 1.2744326820582226,
+      "max_dd": -974.8911959866396,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 64.7,
+      "signal": 34.7,
+      "backtest_end": 0.5
+    },
+    "label": "CONSISTENT",
+    "elapsed_s": 0.2
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "BTCUSD",
+    "timeframe": "1d",
+    "total_trades": 23,
+    "is": {
+      "count": 16,
+      "expectancy_net": 51.33161491815348,
+      "expectancy_gross": 52.09799509182118,
+      "return_pct_net": 82.13058386904557,
+      "win_rate": 31.25,
+      "profit_factor": 2.705939390242348,
+      "max_dd": -154.01917463860855,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 7,
+      "expectancy_net": 35.67654743489792,
+      "expectancy_gross": 36.48939496315164,
+      "return_pct_net": 24.973583204428543,
+      "win_rate": 42.857142857142854,
+      "profit_factor": 3.0373117836832457,
+      "max_dd": -102.09614039019516,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 47.8,
+      "signal": 47.8,
+      "backtest_end": 4.3
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.05
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "ETHUSD",
+    "timeframe": "5m",
+    "total_trades": 138,
+    "is": {
+      "count": 138,
+      "expectancy_net": -7.340349719187042,
+      "expectancy_gross": -1.0938970419893417,
+      "return_pct_net": -101.29682612478119,
+      "win_rate": 22.463768115942027,
+      "profit_factor": 0.627434249376616,
+      "max_dd": -1028.2315072907168,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 63.8,
+      "signal": 35.5,
+      "liquidation": 0.7
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 1.11
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "ETHUSD",
+    "timeframe": "15m",
+    "total_trades": 62,
+    "is": {
+      "count": 62,
+      "expectancy_net": -16.435610599289905,
+      "expectancy_gross": -10.485639058930504,
+      "return_pct_net": -101.90078571559742,
+      "win_rate": 19.35483870967742,
+      "profit_factor": 0.5205275023458782,
+      "max_dd": -1068.975301383225,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "signal": 33.9,
+      "fallback_stop": 64.5,
+      "liquidation": 1.6
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.37
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "ETHUSD",
+    "timeframe": "1h",
+    "total_trades": 678,
+    "is": {
+      "count": 478,
+      "expectancy_net": 12.903849606289516,
+      "expectancy_gross": 15.665890738629958,
+      "return_pct_net": 616.8040111806389,
+      "win_rate": 29.288702928870293,
+      "profit_factor": 1.3765908455418019,
+      "max_dd": -1887.7633879140549,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 200,
+      "expectancy_net": 9.64989742627515,
+      "expectancy_gross": 12.575917391145941,
+      "return_pct_net": 192.99794852550298,
+      "win_rate": 27.0,
+      "profit_factor": 1.2676806475041817,
+      "max_dd": -2232.048200310903,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 61.8,
+      "signal": 37.8,
+      "backtest_end": 0.4
+    },
+    "label": "CONSISTENT",
+    "elapsed_s": 0.96
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "ETHUSD",
+    "timeframe": "4h",
+    "total_trades": 173,
+    "is": {
+      "count": 111,
+      "expectancy_net": 13.787279906968754,
+      "expectancy_gross": 15.16628209163626,
+      "return_pct_net": 153.03880696735317,
+      "win_rate": 22.52252252252252,
+      "profit_factor": 1.374267154203537,
+      "max_dd": -1329.2059048511817,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 62,
+      "expectancy_net": -23.54040642025007,
+      "expectancy_gross": -22.099134680093602,
+      "return_pct_net": -145.9505198055504,
+      "win_rate": 17.741935483870968,
+      "profit_factor": 0.4093215635114203,
+      "max_dd": -1900.6574860171434,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 69.9,
+      "signal": 29.5,
+      "backtest_end": 0.6
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 0.19
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "ETHUSD",
+    "timeframe": "1d",
+    "total_trades": 24,
+    "is": {
+      "count": 17,
+      "expectancy_net": 76.69252718187441,
+      "expectancy_gross": 77.16090554887826,
+      "return_pct_net": 130.37729620918648,
+      "win_rate": 64.70588235294117,
+      "profit_factor": 5.903292053181554,
+      "max_dd": -101.02143910839845,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 7,
+      "expectancy_net": 19.7219767436062,
+      "expectancy_gross": 20.20030180745859,
+      "return_pct_net": 13.80538372052434,
+      "win_rate": 57.14285714285714,
+      "profit_factor": 1.9110727511978822,
+      "max_dd": -50.69162599159904,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 33.3,
+      "signal": 62.5,
+      "backtest_end": 4.2
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.04
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "SOLUSD",
+    "timeframe": "5m",
+    "total_trades": 184,
+    "is": {
+      "count": 184,
+      "expectancy_net": -5.496802415856638,
+      "expectancy_gross": -0.24455458130167135,
+      "return_pct_net": -101.14116445176214,
+      "win_rate": 25.543478260869566,
+      "profit_factor": 0.8402841158534229,
+      "max_dd": -1835.8852511524635,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 63.0,
+      "signal": 36.4,
+      "liquidation": 0.5
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.99
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "SOLUSD",
+    "timeframe": "15m",
+    "total_trades": 398,
+    "is": {
+      "count": 398,
+      "expectancy_net": -2.5476248696800226,
+      "expectancy_gross": 1.5280178860769102,
+      "return_pct_net": -101.39546981326488,
+      "win_rate": 25.879396984924625,
+      "profit_factor": 0.9298215125553587,
+      "max_dd": -3321.259800996858,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 64.8,
+      "signal": 34.9,
+      "liquidation": 0.3
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.71
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "SOLUSD",
+    "timeframe": "1h",
+    "total_trades": 50,
+    "is": {
+      "count": 50,
+      "expectancy_net": -20.64804613079977,
+      "expectancy_gross": -18.568367589050588,
+      "return_pct_net": -103.24023065399885,
+      "win_rate": 20.0,
+      "profit_factor": 0.43458501912705105,
+      "max_dd": -1142.2273504353775,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 62.0,
+      "signal": 36.0,
+      "liquidation": 2.0
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.13
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "SOLUSD",
+    "timeframe": "4h",
+    "total_trades": 177,
+    "is": {
+      "count": 125,
+      "expectancy_net": 12.129568426221326,
+      "expectancy_gross": 13.19558446930652,
+      "return_pct_net": 151.61960532776658,
+      "win_rate": 31.2,
+      "profit_factor": 1.3833494459689077,
+      "max_dd": -880.4402914915844,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 52,
+      "expectancy_net": -16.85928719752325,
+      "expectancy_gross": -15.656686467078593,
+      "return_pct_net": -87.6682934271209,
+      "win_rate": 21.153846153846153,
+      "profit_factor": 0.5458430322786949,
+      "max_dd": -1394.7177654372597,
+      "insufficient": false
+    },
+    "exit_breakdown": {
+      "fallback_stop": 57.6,
+      "signal": 41.2,
+      "backtest_end": 1.1
+    },
+    "label": "OVERFIT",
+    "elapsed_s": 0.19
+  },
+  {
+    "strategy": "squeeze_momentum_lazybear",
+    "symbol": "SOLUSD",
+    "timeframe": "1d",
+    "total_trades": 30,
+    "is": {
+      "count": 24,
+      "expectancy_net": -31.948307677401573,
+      "expectancy_gross": -31.567431389258772,
+      "return_pct_net": -76.67593842576377,
+      "win_rate": 16.666666666666664,
+      "profit_factor": 0.20668010513780177,
+      "max_dd": -775.3276379580976,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 6,
+      "expectancy_net": -4.564670027181488,
+      "expectancy_gross": -4.060384039656719,
+      "return_pct_net": -2.738802016308892,
+      "win_rate": 33.33333333333333,
+      "profit_factor": 0.8645965183541651,
+      "max_dd": -101.27017523333711,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 73.3,
+      "signal": 26.7
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.04
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "BTCUSD",
+    "timeframe": "5m",
+    "total_trades": 54,
+    "is": {
+      "count": 54,
+      "expectancy_net": -24.73976361380319,
+      "expectancy_gross": -18.49901312036337,
+      "return_pct_net": -133.59472351453724,
+      "win_rate": 5.555555555555555,
+      "profit_factor": 0.13652392785535916,
+      "max_dd": -1338.234607819511,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 83.3,
+      "liquidation": 16.7
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 1.01
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "BTCUSD",
+    "timeframe": "15m",
+    "total_trades": 70,
+    "is": {
+      "count": 70,
+      "expectancy_net": -29.368523761433405,
+      "expectancy_gross": -23.349075536703598,
+      "return_pct_net": -205.57966633003386,
+      "win_rate": 8.571428571428571,
+      "profit_factor": 0.2585982568352151,
+      "max_dd": -2729.3633714619614,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 91.4,
+      "liquidation": 8.6
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.37
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "BTCUSD",
+    "timeframe": "1h",
+    "total_trades": 21,
+    "is": {
+      "count": 21,
+      "expectancy_net": -52.14345592222916,
+      "expectancy_gross": -47.86244715800683,
+      "return_pct_net": -109.50125743668121,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -1040.5319824313751,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 95.2,
+      "liquidation": 4.8
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.1
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "BTCUSD",
+    "timeframe": "4h",
+    "total_trades": 143,
+    "is": {
+      "count": 143,
+      "expectancy_net": -9.593086712148303,
+      "expectancy_gross": -8.044790535381837,
+      "return_pct_net": -137.18113998372073,
+      "win_rate": 13.286713286713287,
+      "profit_factor": 0.7824666204880808,
+      "max_dd": -6228.928367573037,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 85.3,
+      "liquidation": 14.7
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.07
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "BTCUSD",
+    "timeframe": "1d",
+    "total_trades": 28,
+    "is": {
+      "count": 28,
+      "expectancy_net": -48.18788782612969,
+      "expectancy_gross": -47.63152762481507,
+      "return_pct_net": -134.92608591316312,
+      "win_rate": 3.571428571428571,
+      "profit_factor": 0.011629089159819488,
+      "max_dd": -1314.4552929988258,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 96.4,
+      "liquidation": 3.6
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.03
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "ETHUSD",
+    "timeframe": "5m",
+    "total_trades": 3194,
+    "is": {
+      "count": 3194,
+      "expectancy_net": -10.208658363189812,
+      "expectancy_gross": -4.1628340138686015,
+      "return_pct_net": -3260.645481202826,
+      "win_rate": 3.2247964934251723,
+      "profit_factor": 0.7119479031818244,
+      "max_dd": -113172.51952196092,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 96.8,
+      "liquidation": 3.2
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 4.55
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "ETHUSD",
+    "timeframe": "15m",
+    "total_trades": 941,
+    "is": {
+      "count": 941,
+      "expectancy_net": -1.9521813911110368,
+      "expectancy_gross": 3.0698882079196337,
+      "return_pct_net": -183.70026890354856,
+      "win_rate": 5.207226354941551,
+      "profit_factor": 0.9581847332545419,
+      "max_dd": -43881.40537761573,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 94.7,
+      "liquidation": 5.3
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.84
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "ETHUSD",
+    "timeframe": "1h",
+    "total_trades": 278,
+    "is": {
+      "count": 278,
+      "expectancy_net": -6.709277616003373,
+      "expectancy_gross": -4.217698348233485,
+      "return_pct_net": -186.51791772489378,
+      "win_rate": 7.194244604316546,
+      "profit_factor": 0.8594396817145545,
+      "max_dd": -12943.040166203447,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 89.2,
+      "liquidation": 10.8
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.16
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "ETHUSD",
+    "timeframe": "4h",
+    "total_trades": 42,
+    "is": {
+      "count": 42,
+      "expectancy_net": -26.567704772575254,
+      "expectancy_gross": -25.545234631277054,
+      "return_pct_net": -111.58436004481607,
+      "win_rate": 14.285714285714285,
+      "profit_factor": 0.3641314005617773,
+      "max_dd": -1683.523074429484,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 81.0,
+      "liquidation": 19.0
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.05
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "ETHUSD",
+    "timeframe": "1d",
+    "total_trades": 27,
+    "is": {
+      "count": 27,
+      "expectancy_net": -41.9603433454393,
+      "expectancy_gross": -41.521529610708384,
+      "return_pct_net": -113.29292703268612,
+      "win_rate": 7.4074074074074066,
+      "profit_factor": 0.10168155049860529,
+      "max_dd": -1210.5777768253129,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 92.6,
+      "liquidation": 7.4
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.03
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "SOLUSD",
+    "timeframe": "5m",
+    "total_trades": 29,
+    "is": {
+      "count": 29,
+      "expectancy_net": -36.1439814986521,
+      "expectancy_gross": -29.908935966635426,
+      "return_pct_net": -104.8175463460911,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_dd": -1022.1597369977262,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 96.6,
+      "liquidation": 3.4
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.9
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "SOLUSD",
+    "timeframe": "15m",
+    "total_trades": 21,
+    "is": {
+      "count": 21,
+      "expectancy_net": -51.234782673435696,
+      "expectancy_gross": -47.01882770171125,
+      "return_pct_net": -107.59304361421496,
+      "win_rate": 4.761904761904762,
+      "profit_factor": 0.009059546295177552,
+      "max_dd": -1030.7848928933777,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 95.2,
+      "liquidation": 4.8
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.32
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "SOLUSD",
+    "timeframe": "1h",
+    "total_trades": 23,
+    "is": {
+      "count": 23,
+      "expectancy_net": -44.04763892595506,
+      "expectancy_gross": -42.77769496764888,
+      "return_pct_net": -101.30956952969666,
+      "win_rate": 4.3478260869565215,
+      "profit_factor": 0.018322569553436675,
+      "max_dd": -960.6002821297412,
+      "insufficient": true
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 78.3,
+      "liquidation": 21.7
+    },
+    "label": "IS_INSUFFICIENT_SAMPLE",
+    "elapsed_s": 0.09
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "SOLUSD",
+    "timeframe": "4h",
+    "total_trades": 41,
+    "is": {
+      "count": 41,
+      "expectancy_net": -27.40079366740299,
+      "expectancy_gross": -26.502306538084767,
+      "return_pct_net": -112.34325403635226,
+      "win_rate": 14.634146341463413,
+      "profit_factor": 0.3270380423798964,
+      "max_dd": -1578.3804059990628,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 78.0,
+      "liquidation": 22.0
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.04
+  },
+  {
+    "strategy": "williams_vix_fix",
+    "symbol": "SOLUSD",
+    "timeframe": "1d",
+    "total_trades": 30,
+    "is": {
+      "count": 30,
+      "expectancy_net": -47.64324034061929,
+      "expectancy_gross": -47.34416526771776,
+      "return_pct_net": -142.9297210218579,
+      "win_rate": 3.3333333333333335,
+      "profit_factor": 0.015709112041248877,
+      "max_dd": -1378.933436271752,
+      "insufficient": false
+    },
+    "oos": {
+      "count": 0,
+      "expectancy_net": null,
+      "expectancy_gross": null,
+      "return_pct_net": 0.0,
+      "win_rate": null,
+      "profit_factor": null,
+      "max_dd": 0.0,
+      "insufficient": true
+    },
+    "exit_breakdown": {
+      "fallback_stop": 93.3,
+      "liquidation": 6.7
+    },
+    "label": "NOT_PROFITABLE_IS",
+    "elapsed_s": 0.02
+  }
+]
