@@ -35,16 +35,31 @@ patterns. All results must survive out-of-sample validation before being called 
 - Accounting currency: **USD**.
 - Capital: $1,000. Long and short. Multiple concurrent positions allowed in backtests
   (the live "1 position at a time" rule is FUTURE-ONLY — note it, don't implement it).
-- Position sizing (risk-based, in this order):
-  1. Risk per trade: $50 fixed.
-  2. Stop: EVERY trade always has one — no stopless trades, ever. The fallback stop
-     (2 × ATR(14), config; alternative: fixed %) is computed on every entry. Effective
-     stop = the TIGHTER of {strategy's native stop, fallback}, so the fallback is a
-     permanent max-loss backstop even when a script defines its own stop.
+- Position sizing (risk-based, `sizing_mode` in `config/backtest.yaml`, THREE options):
+  1. Stop: EVERY trade always has one — no stopless trades, ever, in any mode. The
+     fallback stop (2 × ATR(14), config; alternative: fixed %) is computed on every
+     entry. Effective stop = the TIGHTER of {strategy's native stop, fallback}, so the
+     fallback is a permanent max-loss backstop even when a script defines its own stop.
      Never invent stops inside Pine logic; fallback lives locally in the engine.
-  3. Qty = $50 / stop_distance_usd.
-  4. Notional cap = $6,250 (25% of 25× leverage on $1,000). If qty notional exceeds cap,
-     clamp to cap — that trade then risks < $50, which is accepted.
+  2. Current equity (all modes) = **realized balance only** = starting capital + sum of
+     `pnl_net_all` of CLOSED trades. Floating PnL of open positions is never used for
+     sizing (it IS still used, separately, by the existing total-equity liquidation
+     backstop below — the two checks are independent).
+  3. `fixed_static` (baseline only, kept for comparison): risk $50/trade; notional cap
+     fixed at $6,250 (computed once off the $1,000 starting capital, never recomputed).
+  4. `fixed_scaled` (**default**): risk $50/trade; notional cap =
+     `notional_cap_pct_of_buying_power` (0.25) × `leverage` (25) × current equity,
+     **recomputed at every entry**. Identical to `fixed_static` at account inception
+     ($1,000 equity → same $6,250 cap) and scales with realized P&L afterward.
+  5. `percent_equity`: risk = 5% × current equity (also recomputed every entry); same
+     equity-scaled notional cap as `fixed_scaled`.
+  6. Qty = risk_amount / stop_distance_usd. If qty notional exceeds the mode's notional
+     cap, clamp to cap — that trade then risks less than its target risk amount, which
+     is accepted; the trade log records whether this clamp bound (`cap_binding`).
+  7. Equity floor: if realized equity ≤ 0, stop opening new trades (log the skip as
+     `equity_floor_breached` in `engine.skipped_entries`); already-open positions are
+     unaffected and continue to be managed by their stops/targets/the liquidation
+     backstop as normal.
 - Margin: model **cross margin**. Liquidation is simulated as a backstop
   (approx. wallet-balance exhaustion), but the strategy stop should almost always bind.
 - Funding: applied at Delta's funding timestamps (8h) for positions held across them.
@@ -65,9 +80,10 @@ patterns. All results must survive out-of-sample validation before being called 
 
 - The **per-trade log is the centerpiece**: one row per trade with columns —
   strategy, variant, timeframe, symbol, direction, entry/exit ts & px, stop, qty, notional,
-  3 PnL columns, MAE/MFE, session (Sydney/Tokyo/London/NewYork, UTC-defined, overlaps
-  flagged), weekday, month, month_start/end flag, event_day flag (from `config/events.yaml`),
-  is_oos flag.
+  equity_at_entry, notional_cap_at_entry, cap_binding (bool — did the notional clamp
+  actually reduce this trade's size), 3 PnL columns, MAE/MFE, session
+  (Sydney/Tokyo/London/NewYork, UTC-defined, overlaps flagged), weekday, month,
+  month_start/end flag, event_day flag (from `config/events.yaml`), is_oos flag.
 - All slicing (blanket / session / weekday×month / event-day / interactions) = filters over
   this one table. Report conditional edges: P(win|A), P(win|B), P(win|A∧B) with sample sizes,
   so interaction effects (e.g. "post-event AND Friday") are distinguishable from single factors.
@@ -75,6 +91,11 @@ patterns. All results must survive out-of-sample validation before being called 
   **trade count** → Sharpe. Always show trade count next to any metric.
 - Outputs: per-trade CSV/parquet, equity curves (PNG + HTML), master comparison table
   (strategy × timeframe × symbol, IS vs OOS side by side).
+- Sizing-mode comparison (per `sizing_mode`, in addition to the standard metrics above):
+  % of trades where `cap_binding` was true, and max effective leverage
+  (`notional / equity_at_entry`) ever reached. For `fixed_static` specifically, report how
+  high effective leverage drifted during the worst drawdown — that drift is the reasoning
+  for why `fixed_scaled` is the default over `fixed_static`.
 
 ## Engine
 
@@ -117,3 +138,15 @@ crypto-backtest-strategy-builder/
   7 T2 combinations → 8 T3 discovery. T2/T3 findings require OOS + min-sample to be reported.
 - Use subagents only for parallel READ work (e.g., analyzing the 8 Pine scripts
   simultaneously). The engine and data layer are single-authored in the main session.
+
+## Change Control Log
+
+- **2026-07-07 — Sizing spec amendment: `sizing_mode` (fixed_static / fixed_scaled /
+  percent_equity).** `fixed_scaled` is now the default, replacing the old single fixed-cap
+  scheme (now kept only as `fixed_static`, baseline-only). Current equity for all modes is
+  realized-only (closed trades' `pnl_net_all`, no floating PnL); an equity-floor gate stops
+  new entries once realized equity ≤ 0. Trade log gained `equity_at_entry`,
+  `notional_cap_at_entry`, `cap_binding`. Engine (`src/engine/sizing.py`,
+  `src/engine/backtest.py`) and `config/backtest.yaml` updated; unit test added in
+  `tests/test_engine_sizing_modes.py`. Full 15-combo matrix has NOT been re-run yet under
+  the new modes — pending explicit go-ahead.

@@ -1,5 +1,107 @@
 # Schema per entry: {date, label, category}
 # date: YYYY-MM-DD
 # label: short event name
-# category: free-text grouping (e.g. macro, exchange, halving)
-events: []
+# category: free-text grouping (e.g. macro, etf, halving, crash, exchange_hack)
+#
+# Populated Phase 6 via web research (data window: 2023-12-18 to 2026-07-05).
+# FOMC dates use the second day of each two-day meeting (policy statement release).
+# CPI/NFP monthly prints are NOT individually enumerated (scope decision, noted in
+# reports/conditional_edges.md) -- only named, well-documented market-moving events
+# and the full FOMC calendar are included.
+events:
+  - date: "2024-01-10"
+    label: "SEC approves spot Bitcoin ETFs"
+    category: etf
+  - date: "2024-01-31"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2024-03-20"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2024-04-20"
+    label: "Bitcoin halving (block 840,000)"
+    category: halving
+  - date: "2024-05-01"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2024-05-23"
+    label: "SEC approves spot Ethereum ETFs (rule change)"
+    category: etf
+  - date: "2024-06-12"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2024-07-23"
+    label: "Spot Ethereum ETFs begin trading"
+    category: etf
+  - date: "2024-07-31"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2024-08-05"
+    label: "Yen carry-trade unwind crash (BTC ~$64k to ~$49k)"
+    category: crash
+  - date: "2024-09-18"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2024-11-07"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2024-12-18"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2025-01-29"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2025-02-21"
+    label: "Bybit hack, ~$1.5B stolen (largest crypto exploit on record)"
+    category: exchange_hack
+  - date: "2025-03-19"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2025-04-07"
+    label: "Trump tariff announcement crash (BTC -12%)"
+    category: crash
+  - date: "2025-05-07"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2025-06-18"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2025-07-30"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2025-09-17"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2025-10-06"
+    label: "Bitcoin all-time high (~$126,200)"
+    category: market_extreme
+  - date: "2025-10-10"
+    label: "Trump China tariff threat, $19B liquidation cascade (largest ever)"
+    category: crash
+  - date: "2025-10-29"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2025-12-10"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2026-01-28"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2026-02-05"
+    label: "Black Sunday II, $3.2B single-day liquidation record"
+    category: crash
+  - date: "2026-03-18"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2026-04-29"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2026-06-04"
+    label: "June 2026 liquidation cascade begins ($1.8B single session)"
+    category: crash
+  - date: "2026-06-17"
+    label: "FOMC meeting"
+    category: macro
+  - date: "2026-06-24"
+    label: "BTC falls below $60k, year-low (~$59,100)"
+    category: crash

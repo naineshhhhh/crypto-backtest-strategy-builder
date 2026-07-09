@@ -6,13 +6,28 @@ slippage_bps:
   SOLUSD: 5
 
 capital_usd: 1000
-risk_per_trade_usd: 50
 leverage: 25
 notional_cap_pct_of_buying_power: 0.25
+
+sizing_mode: fixed_scaled
+
+sizing_modes:
+  fixed_static:
+    risk_usd: 50
+    notional_cap_usd: 6250
+  fixed_scaled:
+    risk_usd: 50
+  percent_equity:
+    risk_pct_equity: 0.05
+
+equity_basis: realized
+equity_floor_usd: 0
 
 fallback_stop:
   type: atr
   period: 14
   mult: 2
+
+max_concurrent_positions: 1
 
 is_oos_split: 0.7

@@ -48,7 +48,8 @@ class BarContext:
 
 
 class Position:
-    def __init__(self, direction, entry_ts, entry_idx, entry_px, qty, stop_price, stop_source, target_price=None):
+    def __init__(self, direction, entry_ts, entry_idx, entry_px, qty, stop_price, stop_source,
+                 equity_at_entry, notional_cap_at_entry, cap_binding, target_price=None):
         self.direction = direction
         self.entry_ts = entry_ts
         self.entry_idx = entry_idx
@@ -56,6 +57,9 @@ class Position:
         self.qty = qty
         self.stop_price = stop_price
         self.stop_source = stop_source
+        self.equity_at_entry = equity_at_entry
+        self.notional_cap_at_entry = notional_cap_at_entry
+        self.cap_binding = cap_binding
         self.target_price = target_price
         self.mfe = 0.0
         self.mae = 0.0
@@ -81,9 +85,11 @@ class Position:
 class BacktestEngine:
     def __init__(self, strategy, bars, symbol, timeframe, funding=None,
                  sessions_config=None, events=None,
-                 risk_usd=50.0, notional_cap=6250.0, atr_period=14, atr_mult=2.0,
+                 sizing_mode="fixed_scaled", risk_usd=50.0, risk_pct_equity=0.05,
+                 notional_cap=6250.0, notional_cap_pct=0.25, leverage=25.0,
+                 atr_period=14, atr_mult=2.0,
                  taker_fee_pct=0.0005, slippage_bps=0.0, is_oos_split=0.7,
-                 initial_capital=1000.0):
+                 initial_capital=1000.0, max_concurrent_positions=1):
         self.strategy = strategy
         self.bars = bars
         self.symbol = symbol
@@ -91,12 +97,18 @@ class BacktestEngine:
         self.funding = funding if funding is not None else pd.DataFrame({"rate": []}, index=pd.DatetimeIndex([], tz="UTC"))
         self.sessions_config = sessions_config or {}
         self.events = events or []
+        self.sizing_mode = sizing_mode
         self.risk_usd = risk_usd
+        self.risk_pct_equity = risk_pct_equity
         self.notional_cap = notional_cap
+        self.notional_cap_pct = notional_cap_pct
+        self.leverage = leverage
         self.atr_mult = atr_mult
         self.taker_fee_pct = taker_fee_pct
         self.slippage_bps = slippage_bps
         self.initial_capital = initial_capital
+        self.max_concurrent_positions = max_concurrent_positions
+        self.skipped_entries = []
 
         n = len(bars)
         self.split_idx = int(n * is_oos_split)
@@ -114,6 +126,9 @@ class BacktestEngine:
         self.open_positions = []
         self.trades = []
         self.liquidated = False
+
+    def _realized_equity(self):
+        return self.initial_capital + sum(t["pnl_net_all"] for t in self.trades)
 
     def _funding_events_between(self, prev_ts, cur_ts):
         if self.funding.empty:
@@ -150,6 +165,9 @@ class BacktestEngine:
             "stop": pos.stop_price,
             "qty": pos.qty,
             "notional": pos.qty * pos.entry_px,
+            "equity_at_entry": pos.equity_at_entry,
+            "notional_cap_at_entry": pos.notional_cap_at_entry,
+            "cap_binding": pos.cap_binding,
             "pnl_gross": pnl_gross,
             "pnl_net_fees": pnl_net_fees,
             "pnl_net_all": pnl_net_all,
@@ -185,23 +203,48 @@ class BacktestEngine:
                     pending_signal_exits = []
 
                 if pending_entry is not None:
-                    direction = pending_entry["direction"]
-                    fill_px = costs.apply_slippage(o, direction, "entry", self.slippage_bps)
-                    sized = sizing.resolve_stop_and_size(
-                        pending_entry["decision_price"], direction, pending_entry["native_stop"],
-                        pending_entry["atr_value"], self.risk_usd, self.notional_cap, self.atr_mult,
-                    )
-                    distance = sized["distance"]
-                    stop_price = fill_px - distance if direction == "long" else fill_px + distance
-                    target_price = None
-                    if pending_entry["native_target"] is not None:
-                        target_distance = abs(pending_entry["decision_price"] - pending_entry["native_target"])
-                        target_price = fill_px + target_distance if direction == "long" else fill_px - target_distance
+                    if len(self.open_positions) >= self.max_concurrent_positions:
+                        self.skipped_entries.append({
+                            "ts": ts,
+                            "direction": pending_entry["direction"],
+                            "reason": "max_concurrent_positions_reached",
+                            "open_positions": len(self.open_positions),
+                        })
+                    else:
+                        realized_equity = self._realized_equity()
+                        if realized_equity <= 0:
+                            self.skipped_entries.append({
+                                "ts": ts,
+                                "direction": pending_entry["direction"],
+                                "reason": "equity_floor_breached",
+                                "realized_equity": realized_equity,
+                            })
+                        else:
+                            direction = pending_entry["direction"]
+                            fill_px = costs.apply_slippage(o, direction, "entry", self.slippage_bps)
+                            sized = sizing.resolve_stop_and_size(
+                                pending_entry["decision_price"], direction, pending_entry["native_stop"],
+                                pending_entry["atr_value"], realized_equity,
+                                sizing_mode=self.sizing_mode, risk_usd=self.risk_usd,
+                                risk_pct_equity=self.risk_pct_equity, notional_cap=self.notional_cap,
+                                notional_cap_pct=self.notional_cap_pct, leverage=self.leverage,
+                                atr_mult=self.atr_mult,
+                            )
+                            distance = sized["distance"]
+                            stop_price = fill_px - distance if direction == "long" else fill_px + distance
+                            target_price = None
+                            if pending_entry["native_target"] is not None:
+                                target_distance = abs(pending_entry["decision_price"] - pending_entry["native_target"])
+                                target_price = fill_px + target_distance if direction == "long" else fill_px - target_distance
 
-                    pos = Position(direction, ts, i, fill_px, sized["qty"], stop_price, sized["source"], target_price)
-                    entry_fee = costs.taker_fee(pos.qty * fill_px, self.taker_fee_pct)
-                    pos.fees_paid += entry_fee
-                    self.open_positions.append(pos)
+                            pos = Position(
+                                direction, ts, i, fill_px, sized["qty"], stop_price, sized["source"],
+                                sized["equity_at_entry"], sized["notional_cap"], sized["cap_binding"],
+                                target_price,
+                            )
+                            entry_fee = costs.taker_fee(pos.qty * fill_px, self.taker_fee_pct)
+                            pos.fees_paid += entry_fee
+                            self.open_positions.append(pos)
                     pending_entry = None
 
             for f_ts, rate in self._funding_events_between(prev_ts, ts):
@@ -239,8 +282,7 @@ class BacktestEngine:
 
             if self.open_positions:
                 unrealized = sum(pos.unrealized_pnl(c) for pos in self.open_positions)
-                realized = sum(t["pnl_net_all"] for t in self.trades)
-                current_equity = self.initial_capital + realized + unrealized
+                current_equity = self._realized_equity() + unrealized
                 if current_equity <= 0:
                     for pos in list(self.open_positions):
                         self._close_position(pos, ts, c, "liquidation")

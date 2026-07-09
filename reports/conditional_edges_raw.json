@@ -1,0 +1,1024 @@
+{
+  "dynamic_rr_btc15m": {
+    "baseline": {
+      "is": {
+        "count": 1244,
+        "win_rate": 15.7,
+        "expectancy_net": 4.7,
+        "insufficient": false
+      },
+      "oos": {
+        "count": 330,
+        "win_rate": 17.0,
+        "expectancy_net": 5.97,
+        "insufficient": false
+      }
+    },
+    "cuts": {
+      "session": [
+        {
+          "value": "London",
+          "is": {
+            "count": 186,
+            "win_rate": 10.8,
+            "expectancy_net": -13.03,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 59,
+            "win_rate": 13.6,
+            "expectancy_net": 4.85,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "London,NewYork",
+          "is": {
+            "count": 231,
+            "win_rate": 19.0,
+            "expectancy_net": 4.21,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 48,
+            "win_rate": 16.7,
+            "expectancy_net": -10.38,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "NewYork",
+          "is": {
+            "count": 308,
+            "win_rate": 13.6,
+            "expectancy_net": -7.64,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 98,
+            "win_rate": 16.3,
+            "expectancy_net": 0.01,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Sydney",
+          "is": {
+            "count": 85,
+            "win_rate": 17.6,
+            "expectancy_net": -6.63,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 13,
+            "win_rate": 15.4,
+            "expectancy_net": -17.87,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "Sydney,Tokyo",
+          "is": {
+            "count": 283,
+            "win_rate": 18.4,
+            "expectancy_net": 22.76,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 77,
+            "win_rate": 22.1,
+            "expectancy_net": 32.39,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Tokyo",
+          "is": {
+            "count": 89,
+            "win_rate": 10.1,
+            "expectancy_net": 30.61,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 21,
+            "win_rate": 14.3,
+            "expectancy_net": -30.2,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "Tokyo,London",
+          "is": {
+            "count": 62,
+            "win_rate": 21.0,
+            "expectancy_net": 16.94,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 14,
+            "win_rate": 14.3,
+            "expectancy_net": 39.48,
+            "insufficient": true
+          }
+        }
+      ],
+      "weekday": [
+        {
+          "value": "Friday",
+          "is": {
+            "count": 186,
+            "win_rate": 21.5,
+            "expectancy_net": 25.13,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 47,
+            "win_rate": 14.9,
+            "expectancy_net": -12.76,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Monday",
+          "is": {
+            "count": 212,
+            "win_rate": 15.6,
+            "expectancy_net": 2.45,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 61,
+            "win_rate": 23.0,
+            "expectancy_net": 34.35,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Saturday",
+          "is": {
+            "count": 107,
+            "win_rate": 11.2,
+            "expectancy_net": -7.08,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 24,
+            "win_rate": 8.3,
+            "expectancy_net": -21.65,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "Sunday",
+          "is": {
+            "count": 180,
+            "win_rate": 9.4,
+            "expectancy_net": -5.23,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 53,
+            "win_rate": 11.3,
+            "expectancy_net": -15.08,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Thursday",
+          "is": {
+            "count": 177,
+            "win_rate": 18.1,
+            "expectancy_net": -9.59,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 45,
+            "win_rate": 13.3,
+            "expectancy_net": -12.8,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Tuesday",
+          "is": {
+            "count": 173,
+            "win_rate": 12.1,
+            "expectancy_net": 11.37,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 65,
+            "win_rate": 24.6,
+            "expectancy_net": 48.98,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Wednesday",
+          "is": {
+            "count": 209,
+            "win_rate": 19.1,
+            "expectancy_net": 9.97,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 35,
+            "win_rate": 14.3,
+            "expectancy_net": -23.29,
+            "insufficient": false
+          }
+        }
+      ],
+      "month_of_year": [
+        {
+          "value": "April",
+          "is": {
+            "count": 139,
+            "win_rate": 19.4,
+            "expectancy_net": 23.6,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 38,
+            "win_rate": 23.7,
+            "expectancy_net": -3.78,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "August",
+          "is": {
+            "count": 78,
+            "win_rate": 16.7,
+            "expectancy_net": -21.6,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 0,
+            "win_rate": null,
+            "expectancy_net": null,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "December",
+          "is": {
+            "count": 90,
+            "win_rate": 15.6,
+            "expectancy_net": -17.06,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 62,
+            "win_rate": 8.1,
+            "expectancy_net": -37.45,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "February",
+          "is": {
+            "count": 116,
+            "win_rate": 18.1,
+            "expectancy_net": 52.65,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 23,
+            "win_rate": 0.0,
+            "expectancy_net": -49.78,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "January",
+          "is": {
+            "count": 153,
+            "win_rate": 10.5,
+            "expectancy_net": -19.65,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 23,
+            "win_rate": 34.8,
+            "expectancy_net": 194.28,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "July",
+          "is": {
+            "count": 92,
+            "win_rate": 13.0,
+            "expectancy_net": 0.41,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 2,
+            "win_rate": 0.0,
+            "expectancy_net": -55.25,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "June",
+          "is": {
+            "count": 144,
+            "win_rate": 11.8,
+            "expectancy_net": -26.84,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 37,
+            "win_rate": 16.2,
+            "expectancy_net": -12.44,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "March",
+          "is": {
+            "count": 85,
+            "win_rate": 14.1,
+            "expectancy_net": -10.27,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 34,
+            "win_rate": 5.9,
+            "expectancy_net": -43.26,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "May",
+          "is": {
+            "count": 184,
+            "win_rate": 17.4,
+            "expectancy_net": 0.3,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 50,
+            "win_rate": 28.0,
+            "expectancy_net": 64.53,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "November",
+          "is": {
+            "count": 35,
+            "win_rate": 22.9,
+            "expectancy_net": 53.78,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 32,
+            "win_rate": 18.8,
+            "expectancy_net": -2.32,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "October",
+          "is": {
+            "count": 49,
+            "win_rate": 24.5,
+            "expectancy_net": 83.37,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 29,
+            "win_rate": 20.7,
+            "expectancy_net": 0.01,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "September",
+          "is": {
+            "count": 79,
+            "win_rate": 13.9,
+            "expectancy_net": 17.29,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 0,
+            "win_rate": null,
+            "expectancy_net": null,
+            "insufficient": true
+          }
+        }
+      ],
+      "month_start_flag": [
+        {
+          "value": "False",
+          "is": {
+            "count": 1132,
+            "win_rate": 15.7,
+            "expectancy_net": 5.62,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 295,
+            "win_rate": 17.3,
+            "expectancy_net": 7.59,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "True",
+          "is": {
+            "count": 112,
+            "win_rate": 15.2,
+            "expectancy_net": -4.6,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 35,
+            "win_rate": 14.3,
+            "expectancy_net": -7.73,
+            "insufficient": false
+          }
+        }
+      ],
+      "month_end_flag": [
+        {
+          "value": "False",
+          "is": {
+            "count": 1119,
+            "win_rate": 15.9,
+            "expectancy_net": 6.48,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 289,
+            "win_rate": 17.6,
+            "expectancy_net": 4.64,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "True",
+          "is": {
+            "count": 125,
+            "win_rate": 13.6,
+            "expectancy_net": -11.26,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 41,
+            "win_rate": 12.2,
+            "expectancy_net": 15.34,
+            "insufficient": false
+          }
+        }
+      ],
+      "event_day_flag": [
+        {
+          "value": "False",
+          "is": {
+            "count": 1195,
+            "win_rate": 15.5,
+            "expectancy_net": 4.54,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 324,
+            "win_rate": 17.0,
+            "expectancy_net": 6.23,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "True",
+          "is": {
+            "count": 49,
+            "win_rate": 20.4,
+            "expectancy_net": 8.53,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 6,
+            "win_rate": 16.7,
+            "expectancy_net": -8.01,
+            "insufficient": true
+          }
+        }
+      ]
+    },
+    "total_rows": 1574
+  },
+  "smart_money_concepts_luxalgo": {
+    "baseline": {
+      "is": {
+        "count": 2009,
+        "win_rate": 14.9,
+        "expectancy_net": 2.59,
+        "insufficient": false
+      },
+      "oos": {
+        "count": 240,
+        "win_rate": 15.0,
+        "expectancy_net": 5.87,
+        "insufficient": false
+      }
+    },
+    "cuts": {
+      "session": [
+        {
+          "value": "London",
+          "is": {
+            "count": 297,
+            "win_rate": 10.1,
+            "expectancy_net": -9.69,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 33,
+            "win_rate": 15.2,
+            "expectancy_net": -14.88,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "London,NewYork",
+          "is": {
+            "count": 447,
+            "win_rate": 19.0,
+            "expectancy_net": 11.7,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 43,
+            "win_rate": 14.0,
+            "expectancy_net": 23.52,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "NewYork",
+          "is": {
+            "count": 489,
+            "win_rate": 16.2,
+            "expectancy_net": 4.07,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 77,
+            "win_rate": 14.3,
+            "expectancy_net": -16.4,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Sydney",
+          "is": {
+            "count": 137,
+            "win_rate": 18.2,
+            "expectancy_net": 24.48,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 19,
+            "win_rate": 5.3,
+            "expectancy_net": -44.16,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "Sydney,Tokyo",
+          "is": {
+            "count": 407,
+            "win_rate": 13.0,
+            "expectancy_net": 1.38,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 56,
+            "win_rate": 17.9,
+            "expectancy_net": 46.58,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Tokyo",
+          "is": {
+            "count": 147,
+            "win_rate": 10.9,
+            "expectancy_net": -19.82,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 7,
+            "win_rate": 28.6,
+            "expectancy_net": 31.67,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "Tokyo,London",
+          "is": {
+            "count": 85,
+            "win_rate": 14.1,
+            "expectancy_net": -1.69,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 5,
+            "win_rate": 20.0,
+            "expectancy_net": 31.91,
+            "insufficient": true
+          }
+        }
+      ],
+      "weekday": [
+        {
+          "value": "Friday",
+          "is": {
+            "count": 301,
+            "win_rate": 17.3,
+            "expectancy_net": -5.47,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 31,
+            "win_rate": 9.7,
+            "expectancy_net": -26.35,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Monday",
+          "is": {
+            "count": 337,
+            "win_rate": 15.1,
+            "expectancy_net": 8.31,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 49,
+            "win_rate": 16.3,
+            "expectancy_net": 46.55,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Saturday",
+          "is": {
+            "count": 188,
+            "win_rate": 10.1,
+            "expectancy_net": -4.13,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 18,
+            "win_rate": 11.1,
+            "expectancy_net": -10.13,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "Sunday",
+          "is": {
+            "count": 346,
+            "win_rate": 10.7,
+            "expectancy_net": -3.83,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 41,
+            "win_rate": 7.3,
+            "expectancy_net": -34.87,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Thursday",
+          "is": {
+            "count": 264,
+            "win_rate": 17.4,
+            "expectancy_net": 5.42,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 30,
+            "win_rate": 30.0,
+            "expectancy_net": 67.16,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Tuesday",
+          "is": {
+            "count": 288,
+            "win_rate": 13.9,
+            "expectancy_net": -3.44,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 33,
+            "win_rate": 21.2,
+            "expectancy_net": 32.28,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "Wednesday",
+          "is": {
+            "count": 285,
+            "win_rate": 19.3,
+            "expectancy_net": 20.02,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 38,
+            "win_rate": 10.5,
+            "expectancy_net": -40.11,
+            "insufficient": false
+          }
+        }
+      ],
+      "month_of_year": [
+        {
+          "value": "April",
+          "is": {
+            "count": 228,
+            "win_rate": 15.8,
+            "expectancy_net": -3.79,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 26,
+            "win_rate": 3.8,
+            "expectancy_net": -46.19,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "August",
+          "is": {
+            "count": 148,
+            "win_rate": 17.6,
+            "expectancy_net": 13.32,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 0,
+            "win_rate": null,
+            "expectancy_net": null,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "December",
+          "is": {
+            "count": 160,
+            "win_rate": 13.1,
+            "expectancy_net": -15.54,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 33,
+            "win_rate": 9.1,
+            "expectancy_net": -45.19,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "February",
+          "is": {
+            "count": 184,
+            "win_rate": 19.0,
+            "expectancy_net": 53.14,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 23,
+            "win_rate": 13.0,
+            "expectancy_net": -30.83,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "January",
+          "is": {
+            "count": 137,
+            "win_rate": 13.1,
+            "expectancy_net": -10.36,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 34,
+            "win_rate": 26.5,
+            "expectancy_net": 151.69,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "July",
+          "is": {
+            "count": 161,
+            "win_rate": 17.4,
+            "expectancy_net": 30.11,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 4,
+            "win_rate": 25.0,
+            "expectancy_net": 7.44,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "June",
+          "is": {
+            "count": 180,
+            "win_rate": 12.2,
+            "expectancy_net": -20.17,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 26,
+            "win_rate": 23.1,
+            "expectancy_net": 36.69,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "March",
+          "is": {
+            "count": 192,
+            "win_rate": 14.1,
+            "expectancy_net": -13.12,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 27,
+            "win_rate": 7.4,
+            "expectancy_net": -39.87,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "May",
+          "is": {
+            "count": 223,
+            "win_rate": 13.9,
+            "expectancy_net": 0.62,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 26,
+            "win_rate": 19.2,
+            "expectancy_net": 9.25,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "November",
+          "is": {
+            "count": 111,
+            "win_rate": 13.5,
+            "expectancy_net": -1.35,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 24,
+            "win_rate": 20.8,
+            "expectancy_net": -9.61,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "October",
+          "is": {
+            "count": 134,
+            "win_rate": 17.2,
+            "expectancy_net": 16.31,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 16,
+            "win_rate": 6.2,
+            "expectancy_net": -13.11,
+            "insufficient": true
+          }
+        },
+        {
+          "value": "September",
+          "is": {
+            "count": 151,
+            "win_rate": 11.9,
+            "expectancy_net": -17.55,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 1,
+            "win_rate": 0.0,
+            "expectancy_net": -55.96,
+            "insufficient": true
+          }
+        }
+      ],
+      "month_start_flag": [
+        {
+          "value": "False",
+          "is": {
+            "count": 1805,
+            "win_rate": 14.2,
+            "expectancy_net": 1.54,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 216,
+            "win_rate": 13.0,
+            "expectancy_net": -0.11,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "True",
+          "is": {
+            "count": 204,
+            "win_rate": 21.1,
+            "expectancy_net": 11.83,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 24,
+            "win_rate": 33.3,
+            "expectancy_net": 59.68,
+            "insufficient": true
+          }
+        }
+      ],
+      "month_end_flag": [
+        {
+          "value": "False",
+          "is": {
+            "count": 1801,
+            "win_rate": 15.2,
+            "expectancy_net": 3.68,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 212,
+            "win_rate": 15.1,
+            "expectancy_net": 0.15,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "True",
+          "is": {
+            "count": 208,
+            "win_rate": 12.5,
+            "expectancy_net": -6.83,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 28,
+            "win_rate": 14.3,
+            "expectancy_net": 49.14,
+            "insufficient": true
+          }
+        }
+      ],
+      "event_day_flag": [
+        {
+          "value": "False",
+          "is": {
+            "count": 1934,
+            "win_rate": 14.3,
+            "expectancy_net": 1.52,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 234,
+            "win_rate": 15.4,
+            "expectancy_net": 7.4,
+            "insufficient": false
+          }
+        },
+        {
+          "value": "True",
+          "is": {
+            "count": 75,
+            "win_rate": 30.7,
+            "expectancy_net": 30.14,
+            "insufficient": false
+          },
+          "oos": {
+            "count": 6,
+            "win_rate": 0.0,
+            "expectancy_net": -53.83,
+            "insufficient": true
+          }
+        }
+      ]
+    },
+    "total_rows": 2249
+  }
+}
