@@ -1,0 +1,115 @@
+//@version=5
+// =============================================================================
+// STRATEGY 1: FIB RETRACEMENT TREND CONTINUATION
+// -----------------------------------------------------------------------------
+// Idea: Identify the last confirmed swing high/low (pivot). In an uptrend
+// (swing low -> swing high), wait for price to pull back into the 0.5-0.618
+// retracement zone, then take a long on a confirmed bullish reversal candle
+// closing back above the 0.5 level. Mirror logic for downtrends/shorts.
+// Entry  : close confirms reversal inside 0.5-0.618 fib zone
+// Stop   : beyond the 0.786 fib level (tighter than swing extreme)
+// Target : 1.272 fib EXTENSION of the impulse leg
+// =============================================================================
+strategy("Fib Retracement Continuation", overlay=true,
+     default_qty_type=strategy.percent_of_equity, default_qty_value=10,
+     initial_capital=1000, currency=currency.USD,
+     commission_type=strategy.commission.percent, commission_value=0.05)
+
+// ---------------- Inputs ----------------
+pivotLeft   = input.int(5, "Pivot Left Bars", minval=2)
+pivotRight  = input.int(5, "Pivot Right Bars", minval=2)
+fibEntryLo  = input.float(0.5,   "Entry Zone Low (fib)")
+fibEntryHi  = input.float(0.618, "Entry Zone High (fib)")
+fibStop     = input.float(0.786, "Stop Fib Level")
+fibTarget   = input.float(1.272, "Target Fib Extension")
+useEmaFilter= input.bool(true, "Use 200 EMA Trend Filter")
+emaLen      = input.int(200, "EMA Length")
+allowLongs  = input.bool(true, "Allow Longs")
+allowShorts = input.bool(true, "Allow Shorts")
+
+emaTrend = ta.ema(close, emaLen)
+
+// ---------------- Pivot detection (no lookahead: pivot confirms pivotRight bars later) ----------------
+ph = ta.pivothigh(high, pivotLeft, pivotRight)
+pl = ta.pivotlow(low, pivotLeft, pivotRight)
+
+var float lastSwingHigh = na
+var float lastSwingLow  = na
+var float prevSwingHigh = na
+var float prevSwingLow  = na
+
+if not na(ph)
+    prevSwingHigh := lastSwingHigh
+    lastSwingHigh := ph
+if not na(pl)
+    prevSwingLow := lastSwingLow
+    lastSwingLow := pl
+
+// Trend = last two pivots direction. Uptrend: low then high, high > any prior high context.
+isUptrend   = not na(lastSwingHigh) and not na(lastSwingLow) and lastSwingHigh[pivotRight] > lastSwingLow[pivotRight] ? (ph[0] == lastSwingHigh ? true : lastSwingHigh > prevSwingHigh) : false
+uptrendCtx  = not na(lastSwingHigh) and not na(lastSwingLow) and lastSwingLow < lastSwingHigh
+// Simplify: use most recent pivot ordering by bar index via persistent state
+var string trendDir = ""
+if not na(ph)
+    trendDir := "down_pending" // a high just pivoted; we now look for pullback down into fib zone for a SHORT continuation... 
+if not na(pl)
+    trendDir := "up_pending"   // a low just pivoted; look for pullback up for a LONG continuation
+
+// Redefine clearly:
+// After a swing LOW then swing HIGH forms (impulse up), we are in "uptrend pullback mode" -> longs on retrace down into zone.
+// After a swing HIGH then swing LOW forms (impulse down), we are in "downtrend pullback mode" -> shorts on retrace up into zone.
+var float impulseLow  = na
+var float impulseHigh = na
+var bool  inUptrendPullback   = false
+var bool  inDowntrendPullback = false
+
+if not na(ph) and not na(lastSwingLow) and lastSwingLow[1] <= ph
+    impulseLow  := lastSwingLow
+    impulseHigh := ph
+    inUptrendPullback   := true
+    inDowntrendPullback := false
+
+if not na(pl) and not na(lastSwingHigh) and lastSwingHigh[1] >= pl
+    impulseHigh := lastSwingHigh
+    impulseLow  := pl
+    inDowntrendPullback := true
+    inUptrendPullback   := false
+
+// ---------------- Fib levels of current impulse leg ----------------
+range_ = impulseHigh - impulseLow
+longZoneHi  = impulseHigh - range_ * fibEntryLo   // 0.5 level (from top, for uptrend pullback)
+longZoneLo  = impulseHigh - range_ * fibEntryHi   // 0.618 level
+longStop    = impulseHigh - range_ * fibStop      // 0.786 level
+longTarget  = impulseHigh + range_ * (fibTarget - 1.0)
+
+shortZoneLo = impulseLow + range_ * fibEntryLo
+shortZoneHi = impulseLow + range_ * fibEntryHi
+shortStop   = impulseLow + range_ * fibStop
+shortTarget = impulseLow - range_ * (fibTarget - 1.0)
+
+// ---------------- Confirmation candle ----------------
+bullConfirm = close > open and close[1] < open[1] and close > longZoneLo and close < longZoneHi and low <= longZoneHi
+bearConfirm = close < open and close[1] > open[1] and close < shortZoneHi and close > shortZoneLo and high >= shortZoneLo
+
+trendOkLong  = not useEmaFilter or close > emaTrend
+trendOkShort = not useEmaFilter or close < emaTrend
+
+longCondition  = allowLongs  and inUptrendPullback   and bullConfirm and trendOkLong  and not na(longStop)
+shortCondition = allowShorts and inDowntrendPullback and bearConfirm and trendOkShort and not na(shortStop)
+
+// ---------------- Orders ----------------
+if longCondition
+    strategy.entry("FibLong", strategy.long)
+    strategy.exit("FibLongExit", "FibLong", stop=longStop, limit=longTarget)
+
+if shortCondition
+    strategy.entry("FibShort", strategy.short)
+    strategy.exit("FibShortExit", "FibShort", stop=shortStop, limit=shortTarget)
+
+// ---------------- Plots ----------------
+plot(inUptrendPullback ? longZoneHi : na, "0.5", color=color.orange)
+plot(inUptrendPullback ? longZoneLo : na, "0.618", color=color.orange)
+plot(inUptrendPullback ? longStop : na, "Stop(0.786)", color=color.red)
+plot(inDowntrendPullback ? shortZoneLo : na, "0.5", color=color.orange)
+plot(inDowntrendPullback ? shortZoneHi : na, "0.618", color=color.orange)
+plot(inDowntrendPullback ? shortStop : na, "Stop(0.786)", color=color.red)

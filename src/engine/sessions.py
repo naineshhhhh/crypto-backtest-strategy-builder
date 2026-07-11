@@ -29,13 +29,31 @@ def _time_in_window(minute_of_day, start, end):
     return minute_of_day >= start or minute_of_day < end
 
 
-def sessions_for_timestamp(ts, sessions_config):
+# Session priority = the daily trading cycle. On a genuine overlap where two
+# windows are simultaneously active at the ENTRY timestamp, the earlier session
+# in this order wins as the tiebreak (Sydney before Tokyo, London before NewYork).
+# This makes the tag a single, deterministic FACT about the trade's entry — never
+# inferred from exit or from where most of the trade's lifetime occurred.
+SESSION_PRIORITY = ["Sydney", "Tokyo", "London", "NewYork"]
+
+
+def session_for_timestamp(ts, sessions_config):
+    """Single session label from the ENTRY timestamp only.
+
+    Returns exactly one session name (not overlap-joined). When the entry minute
+    falls in an overlap of two windows, the earlier session in SESSION_PRIORITY
+    (the daily cycle Sydney->Tokyo->London->NewYork) is chosen. Any sessions in
+    the config not present in SESSION_PRIORITY are considered after the known four,
+    in config order, so unusual configs still resolve deterministically.
+    """
     minute_of_day = ts.hour * 60 + ts.minute
-    active = [
-        name for name, window in sessions_config.items()
-        if _time_in_window(minute_of_day, _minutes(window["start_utc"]), _minutes(window["end_utc"]))
-    ]
-    return ",".join(active) if active else "none"
+    order = ([s for s in SESSION_PRIORITY if s in sessions_config] +
+             [s for s in sessions_config if s not in SESSION_PRIORITY])
+    for name in order:
+        window = sessions_config[name]
+        if _time_in_window(minute_of_day, _minutes(window["start_utc"]), _minutes(window["end_utc"])):
+            return name
+    return "none"
 
 
 def is_event_day(date_str, events):

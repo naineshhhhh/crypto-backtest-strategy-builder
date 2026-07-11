@@ -82,7 +82,9 @@ patterns. All results must survive out-of-sample validation before being called 
   strategy, variant, timeframe, symbol, direction, entry/exit ts & px, stop, qty, notional,
   equity_at_entry, notional_cap_at_entry, cap_binding (bool — did the notional clamp
   actually reduce this trade's size), 3 PnL columns, MAE/MFE, session
-  (Sydney/Tokyo/London/NewYork, UTC-defined, overlaps flagged), weekday, month,
+  (Sydney/Tokyo/London/NewYork, UTC-defined, SINGLE label from the ENTRY timestamp
+  only — never exit/lifetime; overlaps resolved by the daily-cycle tiebreak
+  Sydney>Tokyo>London>NewYork, see config/sessions.yaml), weekday, month,
   month_start/end flag, event_day flag (from `config/events.yaml`), is_oos flag.
 - All slicing (blanket / session / weekday×month / event-day / interactions) = filters over
   this one table. Report conditional edges: P(win|A), P(win|B), P(win|A∧B) with sample sizes,
@@ -140,6 +142,59 @@ crypto-backtest-strategy-builder/
   simultaneously). The engine and data layer are single-authored in the main session.
 
 ## Change Control Log
+
+- **2026-07-10 — SINGLE sizing model adopted: $100k / equity-scaled MCPT. $1k and
+  $10k-static lenses RETIRED.** Earlier capital/SL allotment was reconsidered as a
+  mistake; the app now shows this one lens only (Capital toggle removed).
+  | Lever | Value |
+  |---|---|
+  | `capital_usd` | 100,000 |
+  | MCPT (per-trade slice) | 5% of **current realized equity** (recomputed each entry, not frozen) |
+  | risk per trade | 5% of MCPT = **0.25% of equity** (`percent_equity`, risk_pct_equity=0.0025) |
+  | notional cap | 0.25×25×MCPT = **6.25×MCPT = 0.3125×equity** (notional_cap_pct=0.0125 × leverage 25) |
+  | fallback stop | 2×ATR(14), qty = risk/stop_distance |
+  **Reason:** refined risk model — equity-scaled capital slice instead of a static cap.
+  Because both risk and cap scale with realized equity (cap always 31.25% of equity < equity),
+  notional can never exceed equity. **Liquidation gate PASSED: 0 liquidations, 0 combos with
+  notional>equity across all 135 combos** — confirms it does NOT reproduce the $10k static-cap
+  bug. Script `scripts/matrix_capital100k_pctequity.py` (does not modify config or engine);
+  outputs `reports/matrix_capital100k_pctequity.csv`, `reports/strategy_review_real_100k.csv`,
+  `reports/walk_forward_combo_100k.csv`. App: `strategy_review_real.csv` / `walk_forward_combo.csv`
+  rebuilt from this data; leaderboard now defaults to Edge Score sort. Old `$1k` and
+  `$10k-static` datasets/scripts/lens code REMAIN in the repo (git history) for reference, just
+  not surfaced. Note: metrics match the earlier fixed_scaled $1k lens (R:R/Edge are size-invariant),
+  so the smart_money_concepts edge (BTCUSD 1h Edge +0.60 OOS, ETHUSD 1h +0.13, BTCUSD 15m +0.07)
+  is confirmed real, not a sizing artifact. Logged in CLAUDE.md (no `project-master-document.md`).
+
+- **2026-07-10 — New sizing LENS (ADDITIVE; existing fixed_scaled results untouched).**
+  | Lever | Old | New |
+  |---|---|---|
+  | `capital_usd` | 1,000 | **10,000** |
+  | `risk_per_trade_usd` | 50 (≈5% of capital) | 50 (**0.5% of capital**) |
+  | notional cap basis | fixed_scaled (0.25×25×*current equity*) | **STATIC $6,250** (0.25×25×1,000 original base; NOT equity-scaled) |
+  | fallback stop | 2×ATR(14) | unchanged |
+  **Reason:** user found 5% risk/trade too aggressive. Implemented as `fixed_static`
+  sizing at `initial_capital=10,000` via `scripts/matrix_capital10k_static.py` (does NOT
+  modify `config/backtest.yaml` or the engine). Full 9×3×5 matrix, 70/30 IS/OOS. Outputs:
+  `reports/matrix_capital10k_static.csv`, `reports/strategy_review_real_10k.csv`,
+  `reports/walk_forward_combo_10k.csv`. Surfaced in the Ryoiki Tenkai app as a separate
+  **Capital** toggle ($1k·5% vs $10k·0.5%); existing views unchanged.
+  ⚠️ **Reintroduces a static (non-equity-scaled) notional cap — the shape of the sizing
+  bug fixed 2026-07-07.** Result: **15 combos LIQUIDATED, 30 combos had trade notional >
+  shrinking equity** during losing streaks (heavy-loser 5m/15m combos blow the $10k account
+  in-sample → 0 OOS trades; treat those OOS slices as INSUFFICIENT_SAMPLE). Note: logged
+  here in CLAUDE.md's Change Control Log because `project-master-document.md` does not exist.
+
+- **2026-07-09 — Session tag is now a single label, entry-time only.** Replaces the
+  previous overlap-flagged combined labels (e.g. `Sydney,Tokyo`). Each trade's
+  `session` is derived from its ENTRY timestamp and resolved to exactly one session;
+  genuine overlaps use the daily-cycle tiebreak Sydney>Tokyo>London>NewYork.
+  Engine: `src/engine/sessions.py` (`sessions_for_timestamp` -> `session_for_timestamp`,
+  priority-based), caller `src/engine/backtest.py`. Documented in `config/sessions.yaml`;
+  known-answer test `tests/test_sessions_single.py`. Existing persisted trade-log
+  parquets under `reports/` were re-tagged from `entry_ts` (no engine re-run — session
+  is a pure function of entry time). No consumer parsed the old comma label, so no
+  downstream parsing changed; slice granularity goes 7 labels -> 4.
 
 - **2026-07-07 — Sizing spec amendment: `sizing_mode` (fixed_static / fixed_scaled /
   percent_equity).** `fixed_scaled` is now the default, replacing the old single fixed-cap

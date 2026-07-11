@@ -1,0 +1,87 @@
+//@version=5
+// =============================================================================
+// STRATEGY 4: INSIDE CANDLE BREAKOUT (15-minute)
+// -----------------------------------------------------------------------------
+// Idea: An "inside candle" (inside bar) is a bar whose high/low are fully
+// contained within the prior bar's range (the "mother bar"). This is a
+// volatility-contraction pattern; the breakout of the mother bar's range in
+// either direction is the entry trigger. Designed for the 15m chart — add
+// a "15" resolution warning if run on any other timeframe.
+// Entry  : close breaks above mother-bar high (long) or below mother-bar low (short)
+// Stop   : opposite side of the mother bar (low for long, high for short)
+// Target : configurable R-multiple of the mother-bar range (default 2R)
+// =============================================================================
+strategy("Inside Candle Breakout 15m", overlay=true,
+     default_qty_type=strategy.percent_of_equity, default_qty_value=10,
+     initial_capital=1000, currency=currency.USD,
+     commission_type=strategy.commission.percent, commission_value=0.05)
+
+// ---------------- Inputs ----------------
+rMultiple      = input.float(2.0, "Target R-Multiple (x mother-bar range)")
+maxMotherRangeATRx = input.float(3.0, "Max Mother Bar Range (x ATR) - filters oversized ranges")
+atrLen         = input.int(14, "ATR Length")
+useTrendFilter = input.bool(true, "Use EMA Trend Filter")
+emaLen         = input.int(50, "EMA Length")
+allowLongs     = input.bool(true, "Allow Longs")
+allowShorts    = input.bool(true, "Allow Shorts")
+requireTFis15  = input.bool(true, "Warn if chart timeframe != 15m")
+
+if requireTFis15 and timeframe.period != "15"
+    if barstate.islast
+        label.new(bar_index, high, "WARNING: strategy designed for 15m chart\ncurrent TF = " + timeframe.period,
+             style=label.style_label_down, color=color.red, textcolor=color.white)
+
+emaVal = ta.ema(close, emaLen)
+atrVal = ta.atr(atrLen)
+
+// ---------------- Inside bar detection ----------------
+// current bar (index 0, but confirmed only on the bar's close) is "inside" bar[1] (the mother bar)
+isInsideBar = high <= high[1] and low >= low[1]
+
+var float motherHigh = na
+var float motherLow  = na
+var bool  patternArmed = false
+
+// Arm the pattern the bar an inside candle closes; the MOTHER bar is bar[1] relative to the inside bar
+if isInsideBar and not isInsideBar[1]
+    motherHigh := high[1]
+    motherLow  := low[1]
+    patternArmed := true
+
+// Disarm if price closes back inside without breaking out for too long (optional safety: 10 bars)
+var int armedBar = na
+if isInsideBar and not isInsideBar[1]
+    armedBar := bar_index
+
+if patternArmed and not na(armedBar) and (bar_index - armedBar) > 10
+    patternArmed := false
+
+motherRange = motherHigh - motherLow
+rangeOk = not na(motherRange) and motherRange <= atrVal * maxMotherRangeATRx
+
+trendOkLong  = not useTrendFilter or close > emaVal
+trendOkShort = not useTrendFilter or close < emaVal
+
+longBreakout  = patternArmed and rangeOk and close > motherHigh and allowLongs  and trendOkLong
+shortBreakout = patternArmed and rangeOk and close < motherLow  and allowShorts and trendOkShort
+
+longStop    = motherLow
+shortStop   = motherHigh
+longTarget  = close + motherRange * rMultiple
+shortTarget = close - motherRange * rMultiple
+
+// ---------------- Orders ----------------
+if longBreakout and strategy.position_size == 0
+    strategy.entry("InsideLong", strategy.long)
+    strategy.exit("InsideLongExit", "InsideLong", stop=longStop, limit=longTarget)
+    patternArmed := false
+
+if shortBreakout and strategy.position_size == 0
+    strategy.entry("InsideShort", strategy.short)
+    strategy.exit("InsideShortExit", "InsideShort", stop=shortStop, limit=shortTarget)
+    patternArmed := false
+
+// ---------------- Plots ----------------
+plotshape(isInsideBar and not isInsideBar[1], "Inside Bar", shape.triangledown, location.abovebar, color=color.orange, size=size.tiny)
+plot(patternArmed ? motherHigh : na, "Mother High", color=color.blue)
+plot(patternArmed ? motherLow  : na, "Mother Low",  color=color.blue)

@@ -3,7 +3,7 @@ import pandas as pd
 
 from src.engine import costs, sizing
 from src.engine.indicators import atr_wilder
-from src.engine.sessions import is_event_day, month_start_end_flags, sessions_for_timestamp
+from src.engine.sessions import is_event_day, month_start_end_flags, session_for_timestamp
 
 
 class BarContext:
@@ -173,7 +173,7 @@ class BacktestEngine:
             "pnl_net_all": pnl_net_all,
             "mae": pos.mae,
             "mfe": pos.mfe,
-            "session": sessions_for_timestamp(entry_ts, self.sessions_config),
+            "session": session_for_timestamp(entry_ts, self.sessions_config),
             "weekday": entry_ts.strftime("%A"),
             "month": entry_ts.strftime("%Y-%m"),
             "month_start_flag": month_start,

@@ -1,0 +1,102 @@
+//@version=5
+// =============================================================================
+// STRATEGY 2: FIB EXTENSION BREAKOUT
+// -----------------------------------------------------------------------------
+// Idea: After an impulse leg A->B, price retraces to a shallow zone (0.382-0.618)
+// forming point C, then BREAKS OUT beyond B in the direction of the original
+// impulse. This is a momentum-continuation trade targeting fib extensions
+// beyond the original swing (1.272 / 1.618), not just a retest.
+// Entry  : close breaks beyond B after C formed inside 0.382-0.618 zone
+// Stop   : beyond point C (the retracement extreme), buffered by ATR
+// Target : 1.272 extension first (partial), 1.618 extension final
+// =============================================================================
+strategy("Fib Extension Breakout", overlay=true,
+     default_qty_type=strategy.percent_of_equity, default_qty_value=10,
+     initial_capital=1000, currency=currency.USD,
+     commission_type=strategy.commission.percent, commission_value=0.05)
+
+// ---------------- Inputs ----------------
+pivotLeft    = input.int(5, "Pivot Left Bars")
+pivotRight   = input.int(5, "Pivot Right Bars")
+retrLo       = input.float(0.382, "Retrace Zone Low (C must fall above this)")
+retrHi       = input.float(0.618, "Retrace Zone High (C must fall below this)")
+ext1         = input.float(1.272, "Target 1 Extension")
+ext2         = input.float(1.618, "Target 2 Extension")
+atrLen       = input.int(14, "ATR Length (stop buffer)")
+atrMult      = input.float(0.5, "ATR Stop Buffer Multiplier")
+partialPct   = input.float(50, "Qty %% Closed at Target 1", minval=1, maxval=99)
+
+atrVal = ta.atr(atrLen)
+
+// ---------------- Pivots ----------------
+ph = ta.pivothigh(high, pivotLeft, pivotRight)
+pl = ta.pivotlow(low, pivotLeft, pivotRight)
+
+var float A = na   // start of impulse
+var float B = na   // end of impulse (extreme)
+var float C = na   // retracement point
+var bool  waitingBreakoutLong  = false
+var bool  waitingBreakoutShort = false
+
+// Impulse UP (A=low, B=high) -> expect pullback down to C -> breakout above B = long
+if not na(ph)
+    A := nz(pl[1], A)
+    B := ph
+    C := na
+    waitingBreakoutLong := true
+    waitingBreakoutShort := false
+
+// Impulse DOWN (A=high, B=low) -> expect pullback up to C -> breakout below B = short
+if not na(pl)
+    A := nz(ph[1], A)
+    B := pl
+    C := na
+    waitingBreakoutShort := true
+    waitingBreakoutLong := false
+
+legRange = math.abs(A - B)
+
+// Track retracement extreme C while waiting for breakout
+if waitingBreakoutLong and not na(A) and not na(B)
+    retracePrice = B - legRange * retrLo   // shallow bound
+    retraceDeep  = B - legRange * retrHi   // deep bound
+    if low <= retracePrice and low >= retraceDeep
+        C := na(C) ? low : math.min(C, low)
+
+if waitingBreakoutShort and not na(A) and not na(B)
+    retracePrice = B + legRange * retrLo
+    retraceDeep  = B + legRange * retrHi
+    if high >= retracePrice and high <= retraceDeep
+        C := na(C) ? high : math.max(C, high)
+
+// ---------------- Breakout trigger ----------------
+longBreakout  = waitingBreakoutLong  and not na(C) and close > B
+shortBreakout = waitingBreakoutShort and not na(C) and close < B
+
+longStop   = longBreakout  ? C - atrVal * atrMult : na
+shortStop  = shortBreakout ? C + atrVal * atrMult : na
+longTgt1   = longBreakout  ? B + legRange * (ext1 - 1.0) : na
+longTgt2   = longBreakout  ? B + legRange * (ext2 - 1.0) : na
+shortTgt1  = shortBreakout ? B - legRange * (ext1 - 1.0) : na
+shortTgt2  = shortBreakout ? B - legRange * (ext2 - 1.0) : na
+
+// ---------------- Orders ----------------
+if longBreakout and strategy.position_size == 0
+    strategy.entry("ExtLong", strategy.long)
+    waitingBreakoutLong := false
+
+if shortBreakout and strategy.position_size == 0
+    strategy.entry("ExtShort", strategy.short)
+    waitingBreakoutShort := false
+
+if strategy.position_size > 0
+    strategy.exit("ExtLongExit1", "ExtLong", stop=longStop[1], limit=longTgt1[1], qty_percent=partialPct)
+    strategy.exit("ExtLongExit2", "ExtLong", stop=longStop[1], limit=longTgt2[1])
+
+if strategy.position_size < 0
+    strategy.exit("ExtShortExit1", "ExtShort", stop=shortStop[1], limit=shortTgt1[1], qty_percent=partialPct)
+    strategy.exit("ExtShortExit2", "ExtShort", stop=shortStop[1], limit=shortTgt2[1])
+
+// ---------------- Plots ----------------
+plot(B, "Impulse Extreme (B)", color=color.blue)
+plot(C, "Retrace Point (C)", color=color.orange, style=plot.style_circles)

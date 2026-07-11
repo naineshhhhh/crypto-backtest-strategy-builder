@@ -1,3 +1,9 @@
+# Session tagging (see src/engine/sessions.py:session_for_timestamp):
+# Each trade is tagged with ONE session, derived from its ENTRY timestamp only
+# (never exit, never lifetime-majority). When an entry falls in an overlap where
+# two windows are simultaneously active, the tiebreak is the earlier session in
+# the daily cycle: Sydney > Tokyo > London > NewYork (e.g. Sydney/Tokyo overlap
+# -> Sydney; London/NewYork overlap -> London). Windows below tile 24h with no gap.
 Sydney:
   start_utc: "22:00"
   end_utc: "06:00"

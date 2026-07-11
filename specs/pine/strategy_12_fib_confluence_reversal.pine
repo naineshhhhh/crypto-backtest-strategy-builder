@@ -1,0 +1,110 @@
+//@version=5
+// =============================================================================
+// STRATEGY 3: FIB CONFLUENCE REVERSAL
+// -----------------------------------------------------------------------------
+// Idea: Compute retracement levels from TWO independent swings (a longer-term
+// swing and the most recent shorter-term swing). When a key fib level from
+// each swing lands within a small tolerance of each other, that price band is
+// a "confluence zone" — a higher-probability reversal area. Enter on a
+// reversal candle (pin bar / engulfing) touching the zone.
+// Entry  : reversal candle pattern with wick into the confluence zone
+// Stop   : beyond the zone extreme + ATR buffer
+// Target : opposite-side fib level of the SHORTER swing (nearest liquidity)
+// =============================================================================
+strategy("Fib Confluence Reversal", overlay=true,
+     default_qty_type=strategy.percent_of_equity, default_qty_value=10,
+     initial_capital=1000, currency=currency.USD,
+     commission_type=strategy.commission.percent, commission_value=0.05)
+
+// ---------------- Inputs ----------------
+pivotLeftShort  = input.int(5, "Short Swing Pivot Left")
+pivotRightShort = input.int(5, "Short Swing Pivot Right")
+pivotLeftLong   = input.int(15, "Long Swing Pivot Left")
+pivotRightLong  = input.int(15, "Long Swing Pivot Right")
+fibLevel        = input.float(0.618, "Fib Level Checked for Confluence")
+fibLevelAlt     = input.float(0.5,   "Alt Fib Level Checked for Confluence")
+tolerancePct    = input.float(0.35, "Confluence Tolerance %% of price", minval=0.05)
+atrLen          = input.int(14, "ATR Length")
+atrMult         = input.float(0.75, "ATR Stop Buffer Multiplier")
+
+atrVal = ta.atr(atrLen)
+
+// ---------------- Short swing pivots ----------------
+phS = ta.pivothigh(high, pivotLeftShort, pivotRightShort)
+plS = ta.pivotlow(low, pivotLeftShort, pivotRightShort)
+var float shortHigh = na
+var float shortLow  = na
+if not na(phS)
+    shortHigh := phS
+if not na(plS)
+    shortLow := plS
+
+// ---------------- Long swing pivots ----------------
+phL = ta.pivothigh(high, pivotLeftLong, pivotRightLong)
+plL = ta.pivotlow(low, pivotLeftLong, pivotRightLong)
+var float longHigh = na
+var float longLow  = na
+if not na(phL)
+    longHigh := phL
+if not na(plL)
+    longLow := plL
+
+shortRange = shortHigh - shortLow
+longRange  = longHigh - longLow
+
+// Retracement levels measured DOWN from each swing's high (bearish retrace zone
+// for a long-reversal setup) and UP from each swing's low (bullish retrace zone
+// for a short-reversal setup) — checked on both sides for symmetry.
+shortFibDn  = shortHigh - shortRange * fibLevel     // support-side level (buy zone)
+longFibDn   = longHigh  - longRange  * fibLevel
+shortFibDnA = shortHigh - shortRange * fibLevelAlt
+longFibDnA  = longHigh  - longRange  * fibLevelAlt
+
+shortFibUp  = shortLow + shortRange * fibLevel      // resistance-side level (sell zone)
+longFibUp   = longLow  + longRange  * fibLevel
+shortFibUpA = shortLow + shortRange * fibLevelAlt
+longFibUpA  = longLow  + longRange  * fibLevelAlt
+
+tol(px) => px * tolerancePct / 100
+
+// Confluence exists if any short-swing level is within tolerance of any long-swing level
+confluenceBuyZone  = math.abs(shortFibDn - longFibDn) <= tol(close) or math.abs(shortFibDn - longFibDnA) <= tol(close) or
+                      math.abs(shortFibDnA - longFibDn) <= tol(close) or math.abs(shortFibDnA - longFibDnA) <= tol(close)
+confluenceSellZone = math.abs(shortFibUp - longFibUp) <= tol(close) or math.abs(shortFibUp - longFibUpA) <= tol(close) or
+                      math.abs(shortFibUpA - longFibUp) <= tol(close) or math.abs(shortFibUpA - longFibUpA) <= tol(close)
+
+buyZonePrice  = (shortFibDn + longFibDn) / 2
+sellZonePrice = (shortFibUp + longFibUp) / 2
+
+// ---------------- Reversal candle confirmation ----------------
+bodySize   = math.abs(close - open)
+lowerWick  = math.min(close, open) - low
+upperWick  = high - math.max(close, open)
+bullPinBar = lowerWick > bodySize * 1.5 and close > open
+bearPinBar = upperWick > bodySize * 1.5 and close < open
+bullEngulf = close > open and close[1] < open[1] and close > open[1] and open < close[1]
+bearEngulf = close < open and close[1] > open[1] and close < open[1] and open > close[1]
+
+touchedBuyZone  = low <= buyZonePrice + tol(close) and low >= buyZonePrice - shortRange*0.3
+touchedSellZone = high >= sellZonePrice - tol(close) and high <= sellZonePrice + shortRange*0.3
+
+longCondition  = confluenceBuyZone  and touchedBuyZone  and (bullPinBar or bullEngulf) and not na(buyZonePrice)
+shortCondition = confluenceSellZone and touchedSellZone and (bearPinBar or bearEngulf) and not na(sellZonePrice)
+
+longStop   = buyZonePrice  - atrVal * atrMult
+shortStop  = sellZonePrice + atrVal * atrMult
+longTarget  = shortHigh   // nearest structure target: recent short-swing high
+shortTarget = shortLow    // nearest structure target: recent short-swing low
+
+// ---------------- Orders ----------------
+if longCondition and strategy.position_size == 0
+    strategy.entry("ConflLong", strategy.long)
+    strategy.exit("ConflLongExit", "ConflLong", stop=longStop, limit=longTarget)
+
+if shortCondition and strategy.position_size == 0
+    strategy.entry("ConflShort", strategy.short)
+    strategy.exit("ConflShortExit", "ConflShort", stop=shortStop, limit=shortTarget)
+
+// ---------------- Plots ----------------
+plot(confluenceBuyZone ? buyZonePrice : na, "Buy Confluence Zone", color=color.green, style=plot.style_circles)
+plot(confluenceSellZone ? sellZonePrice : na, "Sell Confluence Zone", color=color.red, style=plot.style_circles)
