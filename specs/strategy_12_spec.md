@@ -98,7 +98,7 @@ Cosmetic: `plot(..., style=circles)` zone markers, `initial_capital`, `commissio
 
 ---
 
-## 7. AMBIGUITIES — OPEN, awaiting ruling (nothing decided yet)
+## 7. AMBIGUITIES (rulings applied 2026-07-11 — see §8)
 
 1. **"Swing" is ill-defined; `shortRange`/`longRange` can be negative.** `shortHigh` and `shortLow`
    are simply the *most recent* confirmed pivot high and pivot low — they need not bracket a
@@ -128,16 +128,18 @@ Cosmetic: `plot(..., style=circles)` zone markers, `initial_capital`, `commissio
 
 ---
 
-## 8. Resolution status
+## 8. Resolution status — RULINGS APPLIED 2026-07-11
 
-| # | Ambiguity | Status |
+| # | Ambiguity | Ruling |
 |---|---|---|
-| 1 | "Swing" definition / negative range | **OPEN** (governs whether zones are meaningful) |
-| 2 | Zone price vs triggering fib pair | **OPEN** |
-| 3 | Target wrong-side-of-entry fallback | **OPEN** |
-| 4 | `shortRange`-scaled touch band | **OPEN** |
-| 5 | Cross-symbol scope | **OPEN** |
-| 6 | Causal two-scale pivots + unit test | **OPEN** |
-| 7 | Same-bar dual pivot tie-break | **OPEN** |
+| 1 | "Swing" definition / negative range | **RESOLVED** — swing = most-recent confirmed pivot high & pivot low at each scale, **guarded `range > 0`**: when `shortRange ≤ 0` or `longRange ≤ 0`, no zone/entry that bar (skip) |
+| 2 | Zone price vs triggering fib pair | **RESOLVED** — honor literal Pine: `buyZonePrice = (shortFibDn+longFibDn)/2` (the 0.618 pair), regardless of which pair satisfied confluence. ⚠️ **Geometry-affecting; kept literal per "yes to the rest" — flagged for review, easy to switch to "price from the triggering pair" if desired** |
+| 3 | Target wrong-side-of-entry fallback | **RESOLVED** — **require target beyond entry**: skip the trade if `longTarget ≤ entry` (long) / `shortTarget ≥ entry` (short); no degenerate instant-exit trades (analog of strategy_09's stop fallback) |
+| 4 | `shortRange`-scaled touch band | **RESOLVED** — keep literal Pine band (`buyZonePrice − shortRange×0.3`); well-defined under the `range>0` guard (#1) |
+| 5 | Cross-symbol scope | **RESOLVED** — all 3 symbols × 5m/15m/1h |
+| 6 | Causal two-scale pivots + unit test | **RESOLVED** — causal streaming pivot at (5,5) and (15,15) + known-answer test |
+| 7 | Same-bar dual pivot tie-break | **RESOLVED** — last-writer-wins per scale, mirroring Pine statement order |
 
-**STOP — no implementation until #1–#7 are ruled. #1 and #2 determine the actual entry geometry.**
+**Baseline** = 0.618/0.5 two-scale confluence (tol 0.35% of price), pin-bar/engulfing trigger,
+zone∓0.75·ATR stop, short-swing structure target (guarded beyond entry). Native stop → `Signal.stop`;
+engine tighter-of 2×ATR applies. **Ready for implementation** (with #2 flagged for possible revisit).

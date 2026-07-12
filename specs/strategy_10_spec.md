@@ -104,7 +104,7 @@ of the load-bearing `inUptrendPullback` logic). None of these feed any order; th
 
 ---
 
-## 7. AMBIGUITIES — OPEN, awaiting ruling (nothing decided yet)
+## 7. AMBIGUITIES (rulings applied 2026-07-11 — see §8)
 
 1. **Cross-symbol scope.** Levels are %/structure-based (not raw points), so unlike strategy_09
    this *is* dimensionally comparable across BTC/ETH/SOL. **Ruling needed:** run the standard
@@ -139,16 +139,17 @@ of the load-bearing `inUptrendPullback` logic). None of these feed any order; th
 
 ---
 
-## 8. Resolution status
+## 8. Resolution status — RULINGS APPLIED 2026-07-11
 
-| # | Ambiguity | Status |
+| # | Ambiguity | Ruling |
 |---|---|---|
-| 1 | Cross-symbol scope | **OPEN** |
-| 2 | Impulse churn / staleness cap | **OPEN** |
-| 3 | No position gate → flip vs 1-at-a-time | **OPEN** (decisive for trade count) |
-| 4 | 1.272 take-profit scale interpretation | **OPEN** |
-| 5 | `lastSwingLow[1]` prior-bar guard | **OPEN** |
-| 6 | Causal pivot implementation + unit test | **OPEN** |
-| 7 | Same-bar dual pivot tie-break | **OPEN** |
+| 1 | Cross-symbol scope | **RESOLVED** — run all 3 symbols (BTC/ETH/SOL) × 5m/15m/1h; no restriction (levels are %/structure) |
+| 2 | Impulse churn / staleness cap | **RESOLVED** — honor literal Pine: use the latest confirmed leg; `inUptrendPullback`/`inDowntrendPullback` stays armed until an opposite-side impulse flips it (no artificial staleness cap) |
+| 3 | No position gate → flip vs 1-at-a-time | **RESOLVED** — 1-at-a-time, **PER SYMBOL** (self-track, suppress all entries while in-position, never flip). Each symbol×timeframe is an independent engine instance ⇒ **BTC/ETH/SOL trade independently, never account-wide netting** (user correction 2026-07-11) |
+| 4 | 1.272 take-profit scale | **RESOLVED** — honor literal Pine: `longTarget = impulseHigh + 0.272×range` (fed as `Signal.target` price at decision close; engine re-anchors the distance to the fill) |
+| 5 | `lastSwingLow[1]` prior-bar guard | **RESOLVED** — mirror literally (immaterial except the same-bar dual-pivot edge, #7) |
+| 6 | Causal pivot implementation + unit test | **RESOLVED** — causal streaming pivot (emit at `bar+pivotRight`, value from the pivot bar); known-answer unit test per CLAUDE.md rule 5 |
+| 7 | Same-bar dual pivot tie-break | **RESOLVED** — last-writer-wins, mirroring Pine statement order (high block then low block ⇒ downtrend mode wins) |
 
-**STOP — no implementation until #1–#7 are ruled.**
+**Baseline** = Pine defaults (0.5–0.618 entry zone, 0.786 stop, 1.272 target, EMA(200) filter ON,
+longs+shorts). Native stop → `Signal.stop`; engine tighter-of 2×ATR(14) applies. **Ready for implementation.**

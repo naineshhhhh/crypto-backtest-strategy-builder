@@ -92,7 +92,7 @@ marker, `plot(motherHigh/Low)`, `initial_capital`, `commission_*`, `percent_of_e
 
 ---
 
-## 7. AMBIGUITIES — OPEN, awaiting ruling (nothing decided yet)
+## 7. AMBIGUITIES (rulings applied 2026-07-11 — see §8)
 
 1. **Timeframe scope (the strategy_09-style scope question).** The script is named "15m" and
    raises a warning off 15m; the project otherwise runs 5m/15m/1h. **Ruling needed:** restrict T1
@@ -120,15 +120,17 @@ marker, `plot(motherHigh/Low)`, `initial_capital`, `commission_*`, `percent_of_e
 
 ---
 
-## 8. Resolution status
+## 8. Resolution status — RULINGS APPLIED 2026-07-11
 
-| # | Ambiguity | Status |
+| # | Ambiguity | Ruling |
 |---|---|---|
-| 1 | 15m-only vs full 5m/15m/1h scope | **OPEN** (scope decision, like strategy_09 BTC-only) |
-| 2 | "R-multiple" = 2× range vs 2× risk | **OPEN** |
-| 3 | Target anchored to `close` vs fill | **OPEN** |
-| 4 | First-inside-bar / 10-bar window semantics | **OPEN** |
-| 5 | Inclusive vs strict inside-bar test | **OPEN** |
+| 1 | 15m-only vs full 5m/15m/1h scope | **RESOLVED** — **15m-only baseline** (all 3 symbols at 15m). 5m/1h optional/flagged, not part of the baseline matrix |
+| 2 | "R-multiple" = 2× range vs 2× risk | **RESOLVED** — honor literal Pine: target = `close ± motherRange × rMultiple` (2× *range*, not 2× risk) |
+| 3 | Target anchored to `close` vs fill | **RESOLVED** — engine handles it: the target *distance* (`motherRange×2`) is captured at the decision close and re-anchored to the fill by the engine (consistent with sizing); no strategy-side change needed |
+| 4 | First-inside-bar / 10-bar window semantics | **RESOLVED** — yes: arm only on the first inside bar of a run (`isInsideBar and not isInsideBar[1]`); disarm after 10 bars or on entry |
+| 5 | Inclusive vs strict inside-bar test | **RESOLVED** — inclusive, mirroring Pine (`high<=high[1] and low>=low[1]`) |
 | 6 | Long/short same-bar tie-break | N/A — impossible by construction |
 
-**STOP — no implementation until #1–#5 are ruled.**
+**Baseline** = 15m only, first-inside-bar breakout of the mother range, EMA(50) filter ON,
+oversized-range filter (≤3×ATR), stop = opposite mother side, target = 2× mother range. Native stop →
+`Signal.stop`; engine tighter-of 2×ATR applies. **Ready for implementation.**

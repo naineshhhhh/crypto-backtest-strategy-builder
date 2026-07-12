@@ -95,7 +95,7 @@ question (§7.1), not cosmetic.
 
 ---
 
-## 7. AMBIGUITIES — OPEN, awaiting ruling (nothing decided yet)
+## 7. AMBIGUITIES (rulings applied 2026-07-11 — see §8)
 
 1. **Partial / scale-out exit (THE big one — analog of strategy_09's points-TP issue).**
    The script closes `partialPct=50%` at the 1.272 target, the rest at 1.618, via two
@@ -129,16 +129,24 @@ question (§7.1), not cosmetic.
 
 ---
 
-## 8. Resolution status
+## 8. Resolution status — RULINGS APPLIED 2026-07-11
 
-| # | Ambiguity | Status |
+| # | Ambiguity | Ruling |
 |---|---|---|
-| 1 | Partial / scale-out exit model | **OPEN** (decisive; may need main-session engine change) |
-| 2 | `A = nz(pl[1], A)` stale-impulse bug | **OPEN** (honor-literal vs repair-to-intent) |
-| 3 | `[1]` exit levels / `na` persistence | **OPEN** |
-| 4 | 1-at-a-time / no same-leg re-entry | **OPEN** |
-| 5 | Same-bar dual pivot tie-break | **OPEN** |
-| 6 | Cross-symbol scope | **OPEN** |
-| 7 | Causal pivot impl + unit test | **OPEN** |
+| 1 | Partial / scale-out exit model | **RESOLVED** — collapse to a **single target @ 1.272 extension** (T1); log one trade. `partialPct` and the 1.618 (T2) leg are dropped (no partials, no engine change) |
+| 2 | `A = nz(pl[1], A)` stale-impulse bug | **RESOLVED** — **repair to intent**: `A` = last confirmed *opposite* pivot (`lastSwingLow` for an up-impulse, `lastSwingHigh` for a down-impulse), not `pl[1]`/`ph[1]` |
+| 3 | `[1]` exit levels / `na` persistence | **RESOLVED** — capture stop = `C ∓ 0.5×ATR` and target = 1.272 ext **at the breakout/entry bar**, held fixed for the trade (engine re-anchors the distance to the fill) |
+| 4 | 1-at-a-time / no same-leg re-entry | **RESOLVED** — yes: 1-at-a-time **per symbol** (self-track, no flip); no re-entry until a fresh pivot re-arms `waitingBreakout*` |
+| 5 | Same-bar dual pivot tie-break | **RESOLVED** — last-writer-wins, mirroring Pine statement order |
+| 6 | Cross-symbol scope | **RESOLVED** — all 3 symbols × 5m/15m/1h |
+| 7 | Causal pivot impl + unit test | **RESOLVED** — causal streaming pivot + known-answer test (shared with strategy_10/12) |
 
-**STOP — no implementation until #1–#7 are ruled. #1 and #2 change whether this strategy trades at all.**
+**Baseline (v1)** = single-target (1.272) breakout, `A` repaired to intent, 0.382–0.618 retrace zone for C,
+stop `C∓0.5·ATR`. Native stop → `Signal.stop`; engine tighter-of 2×ATR applies. **Ready for implementation.**
+
+**Variant v2 (ruling change 2026-07-12):** single whole-position target at the **1.618** extension
+instead of 1.272 — everything else from ruling #1 unchanged (still one target, no partials; `A`
+repaired). Rationale: 1.272 sits very close to B, giving a structurally low R:R (~0.3); 1.618 tests
+whether a further target improves it. Logged as a **distinct strategy** `fib_extension_breakout_v2_1618`
+(class `FibExtensionBreakoutV2_1618`) so the v1 (1.272) result is retained for comparison; the v1
+ruling in row #1 stays as-is.

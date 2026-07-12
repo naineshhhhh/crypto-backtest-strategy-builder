@@ -89,7 +89,8 @@ class BacktestEngine:
                  notional_cap=6250.0, notional_cap_pct=0.25, leverage=25.0,
                  atr_period=14, atr_mult=2.0,
                  taker_fee_pct=0.0005, slippage_bps=0.0, is_oos_split=0.7,
-                 initial_capital=1000.0, max_concurrent_positions=1):
+                 initial_capital=1000.0, max_concurrent_positions=1,
+                 oos_equity_reset=False):
         self.strategy = strategy
         self.bars = bars
         self.symbol = symbol
@@ -108,6 +109,7 @@ class BacktestEngine:
         self.slippage_bps = slippage_bps
         self.initial_capital = initial_capital
         self.max_concurrent_positions = max_concurrent_positions
+        self.oos_equity_reset = oos_equity_reset
         self.skipped_entries = []
 
         n = len(bars)
@@ -127,8 +129,18 @@ class BacktestEngine:
         self.trades = []
         self.liquidated = False
 
-    def _realized_equity(self):
-        return self.initial_capital + sum(t["pnl_net_all"] for t in self.trades)
+    def _realized_equity(self, i=None):
+        # Default: one continuous realized-equity curve over all closed trades.
+        # oos_equity_reset=True scopes equity to the CURRENT regime (IS trades while
+        # i < split_idx, OOS trades once i >= split_idx), so OOS trading starts fresh
+        # at initial_capital instead of inheriting IS's decayed/compounded balance.
+        # A trade's regime is its ENTRY side (is_oos_flag = entry_idx >= split_idx).
+        if not self.oos_equity_reset or i is None:
+            return self.initial_capital + sum(t["pnl_net_all"] for t in self.trades)
+        in_oos = i >= self.split_idx
+        return self.initial_capital + sum(
+            t["pnl_net_all"] for t in self.trades if bool(t["is_oos_flag"]) == in_oos
+        )
 
     def _funding_events_between(self, prev_ts, cur_ts):
         if self.funding.empty:
@@ -211,7 +223,7 @@ class BacktestEngine:
                             "open_positions": len(self.open_positions),
                         })
                     else:
-                        realized_equity = self._realized_equity()
+                        realized_equity = self._realized_equity(i)
                         if realized_equity <= 0:
                             self.skipped_entries.append({
                                 "ts": ts,
@@ -282,7 +294,7 @@ class BacktestEngine:
 
             if self.open_positions:
                 unrealized = sum(pos.unrealized_pnl(c) for pos in self.open_positions)
-                current_equity = self._realized_equity() + unrealized
+                current_equity = self._realized_equity(i) + unrealized
                 if current_equity <= 0:
                     for pos in list(self.open_positions):
                         self._close_position(pos, ts, c, "liquidation")

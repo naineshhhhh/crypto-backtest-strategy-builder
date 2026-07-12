@@ -1,0 +1,10 @@
+strategy,symbol,timeframe,is_n,is_win,is_rr,is_edge,is_insuff,oos_n,oos_win,oos_rr,oos_edge,oos_insuff,liquidated
+fib_extension_breakout_v2_1618,BTCUSD,5m,2282,43.56,0.4388,-0.8088,False,1023,42.23,0.4782,-0.7981,False,False
+fib_extension_breakout_v2_1618,BTCUSD,15m,748,49.33,0.5036,-0.7516,False,338,50.59,0.5135,-0.7402,False,False
+fib_extension_breakout_v2_1618,BTCUSD,1h,193,59.59,0.5319,-0.683,False,87,54.02,0.6708,-0.6376,False,False
+fib_extension_breakout_v2_1618,ETHUSD,5m,2143,50.3,0.4924,-0.7523,False,928,47.31,0.4645,-0.7802,False,False
+fib_extension_breakout_v2_1618,ETHUSD,15m,719,56.47,0.5616,-0.6829,False,316,57.28,0.5309,-0.6959,False,False
+fib_extension_breakout_v2_1618,ETHUSD,1h,171,59.65,0.6175,-0.6317,False,80,58.75,0.6551,-0.6151,False,False
+fib_extension_breakout_v2_1618,SOLUSD,5m,2078,52.6,0.5425,-0.7146,False,839,49.58,0.5059,-0.7492,False,False
+fib_extension_breakout_v2_1618,SOLUSD,15m,677,55.54,0.6017,-0.6658,False,291,50.86,0.6162,-0.6866,False,False
+fib_extension_breakout_v2_1618,SOLUSD,1h,167,56.29,0.6293,-0.6458,False,83,61.45,0.6387,-0.6075,False,False

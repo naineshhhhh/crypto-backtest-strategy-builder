@@ -143,6 +143,63 @@ crypto-backtest-strategy-builder/
 
 ## Change Control Log
 
+- **2026-07-12 — strategy_11 ruling change as a NEW VARIANT: `fib_extension_breakout_v2_1618`
+  (single target @ 1.618 ext, vs v1's 1.272). v1 retained for comparison.** Ruling #1's
+  single whole-position target moved 1.272 → **1.618**; everything else unchanged (one
+  target, no partials; `A` repaired to the last opposite pivot). Implemented as a distinct
+  strategy (`FibExtensionBreakoutV2_1618` subclass in
+  `src/strategies/strategy_11_fib_extension_breakout.py`, `name="fib_extension_breakout_v2_1618"`)
+  so the v1 (1.272) result in `matrix_capital100k_tc2.csv` is untouched. Spec note added to
+  `specs/strategy_11_spec.md` §8. Re-run under the current OC/TC-2% / R-5%-of-TC model, $100k,
+  OOS-reset ON, ruled scope BTC/ETH/SOL × 5m/15m/1h (9 combos):
+  `scripts/matrix_fib_extension_v2_1618.py` → `reports/matrix_fib_extension_v2_1618.csv`.
+  **Result (OOS Edge = win_dec×R:R − 1):** v2 improves Edge in **9/9 combos** (mean OOS Edge
+  **−0.70 vs v1 −0.83**; R:R ~0.48–0.67 vs v1 ~0.29–0.39) — but **both variants remain
+  net-negative; 0 positive-Edge combos for either.** Win% trades off (v2 higher on 5m/15m,
+  lower on 1h). Gate: 0 liquidations. **Not surfaced in the app** — comparison/record only;
+  app still shows v1. No cherry-pick: full IS/OOS table in `matrix_fib_extension_v2_1618.csv`.
+
+- **2026-07-12 — MCPT/SL-0.25% model RETIRED; OC/TC-2% / R-5%-of-TC adopted as the
+  SINGLE active lens. Strategy set narrowed to the 4 new Fibonacci/structure strategies
+  (10-13); strategies 1-9 retired from view.** The 2026-07-10 $100k MCPT-5% / SL-0.25%
+  lens is retired (like the $1k and $10k-static lenses before it) and is now the only
+  lens the app shows.
+  | Lever | Value |
+  |---|---|
+  | `capital_usd` (Overall Capital, OC) | 100,000 |
+  | Trading Capital (TC) | **2% of current realized equity**, recomputed each entry |
+  | risk per trade | 5% of TC = **0.10% of equity** (~$100 at inception) → `percent_equity`, `risk_pct_equity=0.001` |
+  | notional cap | 6.25 × TC = **0.125 × equity** → `notional_cap_pct=0.005` × `leverage=25` |
+  | fallback stop | 2×ATR(14); effective = tighter-of(native, fallback) |
+  | IS/OOS | 70/30 chronological, **OOS equity-reset ON** (OOS starts fresh at $100k, does not inherit IS's decayed/compounded balance) |
+  **Reason:** further refined risk model — smaller risk fraction (TC 2% vs the retired
+  MCPT 5%) — and focus narrowed to the 4 new Fibonacci-based strategies; prior 9 retired
+  from view. Because cap (12.5% of equity) < equity always, notional can never exceed
+  equity. **Liquidation gate PASSED: 0 liquidations, 0 combos with notional>equity across
+  all 30 combos.**
+  **Strategies 10-13** (`specs/strategy_1[0-3]_spec.md`, rulings applied 2026-07-11):
+  10 `fib_retracement_continuation`, 11 `fib_extension_breakout` (single target @1.272; `A`
+  repaired to the last opposite pivot), 12 `fib_confluence_reversal` (guards: swing `range>0`,
+  target-beyond-entry), 13 `inside_candle_breakout_15m` (15m-only baseline). New modules under
+  `src/strategies/` + `src/strategies/fib_common.py` (causal `StreamingPivot` + `PositionTracker`);
+  known-answer tests `tests/test_fib_pivots.py`. Scope: 10/11/12 = BTC/ETH/SOL × 5m/15m/1h;
+  13 = BTC/ETH/SOL × 15m. **strategy_10 is 1-at-a-time PER SYMBOL** (BTC/ETH/SOL trade
+  independently — each engine instance is one symbol×timeframe — never account-wide netting).
+  **Engine change (additive, default-off):** `BacktestEngine(oos_equity_reset=False)` — when
+  True, realized equity (for sizing + liquidation/floor) is scoped to the current IS/OOS
+  regime by each trade's entry side, so OOS starts fresh at `initial_capital`. Default keeps
+  the pre-existing single continuous curve → **all existing lenses/results unchanged**; test
+  `tests/test_engine_oos_equity_reset.py`. Does NOT modify `config/backtest.yaml` or sizing
+  defaults.
+  **Run:** `scripts/matrix_capital100k_tc2.py` (standalone; engine params only) →
+  `reports/matrix_capital100k_tc2.csv`, `reports/strategy_review_real_tc2.csv`,
+  `reports/walk_forward_combo_tc2.csv`. **App rebuild:** canonical
+  `reports/strategy_review_real.csv` + `walk_forward_combo.csv` regenerated from 10-13 only
+  and copied to `~/ryoiki-tenkai-app/`; `generate_app.py` `STRATEGY_ORDER` + lens label +
+  `STATUS` verdict map updated; re-rendered `strategy_review_app.html` (strategies=4, 70,269
+  trades). **Clean display/data filter — strategies 1-9 code/data/parquets remain in the repo
+  and git history, just not rendered.** (Logged here in CLAUDE.md; no `project-master-document.md`.)
+
 - **2026-07-10 — SINGLE sizing model adopted: $100k / equity-scaled MCPT. $1k and
   $10k-static lenses RETIRED.** Earlier capital/SL allotment was reconsidered as a
   mistake; the app now shows this one lens only (Capital toggle removed).
