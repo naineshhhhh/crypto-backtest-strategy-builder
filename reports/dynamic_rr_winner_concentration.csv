@@ -1,0 +1,10 @@
+scope,sample,insufficient_sample,n,total_net_r,expectancy_r,top1_share_pct,exp_r_ex_top1,top5_share_pct,exp_r_ex_top5,top10_share_pct,exp_r_ex_top10
+ALL_combos,ALL,False,6095,382.94,0.0628,24.1,0.0477,98.9,0.0007,160.2,-0.0379
+ALL_combos,IS,False,4184,620.39,0.1483,14.9,0.1262,57.8,0.0626,93.9,0.009
+ALL_combos,OOS,False,1911,-237.44,-0.1243,-30.7,-0.1624,-84.8,-0.2302,-141.8,-0.302
+session_Sydney+Tokyo,ALL,False,2560,681.93,0.2664,13.5,0.2304,47.2,0.1409,74.9,0.0672
+session_Sydney+Tokyo,IS,False,1766,545.18,0.3087,16.9,0.2566,53.2,0.1448,86.0,0.0434
+session_Sydney+Tokyo,OOS,False,794,136.75,0.1722,53.2,0.0807,145.3,-0.0786,235.2,-0.2358
+combo_ETHUSD_15m,ALL,False,456,172.17,0.3776,53.6,0.1754,129.6,-0.1131,183.1,-0.3209
+combo_ETHUSD_15m,IS,False,316,198.22,0.6273,46.6,0.3361,112.6,-0.0802,159.1,-0.3826
+combo_ETHUSD_15m,OOS,False,140,-26.05,-0.186,-57.1,-0.2943,-216.0,-0.6096,-322.9,-0.8472

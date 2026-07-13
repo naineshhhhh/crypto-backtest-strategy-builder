@@ -1,0 +1,6 @@
+session,n,win_pct,breakeven_pct,wr_minus_be,avg_win_r,avg_loss_r,realized_rr,expectancy_r,median_r,extreme_pct,fallback_pct,native_pct,native_exit_mean_r,insufficient_sample
+ALL,5157,14.43,13.72,0.71,7.573,-1.204,6.288,0.062,-1.1502,3.63,83.1,16.9,6.393,False
+Sydney,1454,14.37,12.53,1.85,8.391,-1.202,6.983,0.1773,-1.1526,4.26,83.4,16.6,7.202,False
+Tokyo,616,11.53,12.75,-1.22,8.727,-1.275,6.843,-0.1225,-1.2071,2.92,87.5,12.5,7.989,False
+London,1953,14.8,13.86,0.94,7.521,-1.21,6.214,0.0817,-1.1593,3.53,82.5,17.5,6.303,False
+NewYork,1134,15.43,15.7,-0.27,6.213,-1.157,5.37,-0.0197,-1.1172,3.35,81.3,18.7,5.036,False

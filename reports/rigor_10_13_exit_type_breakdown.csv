@@ -1,0 +1,15 @@
+strategy,num,exit_type,share_pct,mean_r,win_pct,n
+fib_retracement_continuation,10,fallback_stop,2.3,-1.194,0.0,244
+fib_retracement_continuation,10,native_stop,74.8,-1.591,0.0,7985
+fib_retracement_continuation,10,target,22.9,3.052,99.8,2446
+fib_extension_breakout,11,fallback_stop,19.4,-1.241,0.0,2657
+fib_extension_breakout,11,native_stop,4.1,-1.256,0.0,567
+fib_extension_breakout,11,target,76.5,0.033,55.2,10475
+fib_confluence_reversal,12,backtest_end,0.0,-0.505,0.0,3
+fib_confluence_reversal,12,fallback_stop,9.6,-1.368,0.0,3207
+fib_confluence_reversal,12,native_stop,51.0,-4.096,0.0,16998
+fib_confluence_reversal,12,target,39.3,1.115,74.5,13094
+inside_candle_breakout_15m,13,backtest_end,0.0,-0.269,0.0,1
+inside_candle_breakout_15m,13,fallback_stop,27.8,-1.134,0.0,3673
+inside_candle_breakout_15m,13,native_stop,29.3,-1.201,0.0,3875
+inside_candle_breakout_15m,13,target,42.9,1.21,100.0,5680

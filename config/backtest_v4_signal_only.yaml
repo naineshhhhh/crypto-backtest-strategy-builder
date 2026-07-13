@@ -1,0 +1,30 @@
+# ============================================================================
+# EXPERIMENTAL sizing variant "v4_signal_only" — RESEARCH ONLY.
+#
+#   NOT production. NOT a replacement for v3 (config/backtest.yaml).
+#   NOT used by the live bot, the app lens, or any existing rigor gate.
+#
+# Answers ONE question: what happens if a strategy exits ONLY on its own signal,
+# with NO fallback stop at all?
+#
+# ⚠ This DELIBERATELY VIOLATES Non-Negotiable Rule #1 ("EVERY trade always has a
+#   stop — no stopless trades, ever"). That violation is the entire point of the
+#   study: MAE (max adverse excursion) then measures the drawdown you would have
+#   silently carried with nothing acting on it. The opt-in engine flags
+#   (disable_fallback_stop, sizing_mode=notional_pct) default to OFF everywhere
+#   else, so the production stop rule still holds for v3 / live / all other runs.
+# ============================================================================
+
+sizing_mode: notional_pct
+notional_pct_of_equity: 0.01     # Trading Capital = 1% of CURRENT realized equity, recomputed each entry
+leverage: 1                      # 1x — full notional posted as margin (no leverage)
+disable_fallback_stop: true      # no 2xATR fallback; keep a strategy's own native target/stop if it defines one
+
+initial_capital: 100000
+is_oos_split: 0.7                # 70/30 chronological IS/OOS
+atr_period: 14                   # ATR still computed (signal warmup gate); atr_mult is irrelevant here
+taker_fee_pct: 0.0005            # costs still modelled (Rule 2): taker 5bps/side
+# slippage per symbol (bps/side): BTC 2 / ETH 3 / SOL 5  (from config/backtest.yaml)
+
+# R-multiples are UNDEFINED without a stop — do NOT compute R for this variant.
+# Report instead: % return on notional, $ return, holding duration, and MAE.

@@ -1,7 +1,13 @@
 .env
-data/raw/
+data/
 __pycache__/
 *.pyc
 .DS_Store
 .venv/
 venv/
+
+# session-local scratch / heavy exports — NOT project source-of-truth, kept out of git
+# (raw candles live under data/ per Rule 6; CSV exports under data/csv_exports/ too)
+reports/personal calculator.xlsx
+reports/rigor_10_13_trades.parquet
+reports/signal_only_v4_trades.parquet

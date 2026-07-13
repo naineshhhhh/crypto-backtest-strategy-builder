@@ -90,7 +90,8 @@ class BacktestEngine:
                  atr_period=14, atr_mult=2.0,
                  taker_fee_pct=0.0005, slippage_bps=0.0, is_oos_split=0.7,
                  initial_capital=1000.0, max_concurrent_positions=1,
-                 oos_equity_reset=False):
+                 oos_equity_reset=False,
+                 notional_pct_of_equity=0.01, disable_fallback_stop=False):
         self.strategy = strategy
         self.bars = bars
         self.symbol = symbol
@@ -110,6 +111,8 @@ class BacktestEngine:
         self.initial_capital = initial_capital
         self.max_concurrent_positions = max_concurrent_positions
         self.oos_equity_reset = oos_equity_reset
+        self.notional_pct_of_equity = notional_pct_of_equity
+        self.disable_fallback_stop = disable_fallback_stop
         self.skipped_entries = []
 
         n = len(bars)
@@ -241,9 +244,14 @@ class BacktestEngine:
                                 risk_pct_equity=self.risk_pct_equity, notional_cap=self.notional_cap,
                                 notional_cap_pct=self.notional_cap_pct, leverage=self.leverage,
                                 atr_mult=self.atr_mult,
+                                notional_pct_of_equity=self.notional_pct_of_equity,
+                                disable_fallback_stop=self.disable_fallback_stop,
                             )
                             distance = sized["distance"]
-                            stop_price = fill_px - distance if direction == "long" else fill_px + distance
+                            if distance is None:
+                                stop_price = None   # stopless: exits only via target / signal flip
+                            else:
+                                stop_price = fill_px - distance if direction == "long" else fill_px + distance
                             target_price = None
                             if pending_entry["native_target"] is not None:
                                 target_distance = abs(pending_entry["decision_price"] - pending_entry["native_target"])
@@ -269,10 +277,10 @@ class BacktestEngine:
                 exit_type = None
                 exit_px = None
                 if pos.direction == "long":
-                    stop_hit = l <= pos.stop_price
+                    stop_hit = pos.stop_price is not None and l <= pos.stop_price
                     target_hit = pos.target_price is not None and h >= pos.target_price
                 else:
-                    stop_hit = h >= pos.stop_price
+                    stop_hit = pos.stop_price is not None and h >= pos.stop_price
                     target_hit = pos.target_price is not None and l <= pos.target_price
 
                 if stop_hit:

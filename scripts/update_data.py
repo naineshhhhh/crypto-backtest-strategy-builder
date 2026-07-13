@@ -93,18 +93,25 @@ def coverage_row(api_symbol, resolution):
     return {"symbol": api_symbol, "timeframe": resolution, "first": first, "last": last, "rows": len(df), "gaps": len(gaps)}
 
 
-def all_series():
+def all_series(symbols=None, timeframes=None):
+    # symbols/timeframes are optional filters over the user-facing symbol and
+    # timeframe. A matched (symbol, timeframe) pair pulls in BOTH price types
+    # (last + mark); funding (1h) is included only when the timeframe filter
+    # admits 1h. None => no filter (default: every symbol x timeframe).
+    symbols = symbols or SYMBOLS
+    timeframes = timeframes or TIMEFRAMES
     series = []
-    for symbol in SYMBOLS:
-        for tf in TIMEFRAMES:
+    for symbol in symbols:
+        for tf in timeframes:
             series.append((symbol, tf))
             series.append((delta_client.mark_symbol(symbol), tf))
-        series.append((delta_client.funding_symbol(symbol), FUNDING_RESOLUTION))
+        if FUNDING_RESOLUTION in timeframes:
+            series.append((delta_client.funding_symbol(symbol), FUNDING_RESOLUTION))
     return series
 
 
-def print_coverage_report():
-    rows = [coverage_row(sym, tf) for sym, tf in all_series()]
+def print_coverage_report(symbols=None, timeframes=None):
+    rows = [coverage_row(sym, tf) for sym, tf in all_series(symbols, timeframes)]
     header = f"{'symbol':<16}{'timeframe':<10}{'first':<12}{'last':<12}{'rows':>10}{'gaps':>8}"
     print(header)
     print("-" * len(header))
@@ -112,12 +119,12 @@ def print_coverage_report():
         print(f"{r['symbol']:<16}{r['timeframe']:<10}{str(r['first']):<12}{str(r['last']):<12}{r['rows']:>10}{r['gaps']:>8}")
 
 
-def run(mode):
+def run(mode, symbols=None, timeframes=None):
     fn = backfill_series if mode == "backfill" else update_series
-    for api_symbol, resolution in all_series():
+    for api_symbol, resolution in all_series(symbols, timeframes):
         fn(api_symbol, resolution)
         log_gaps(api_symbol, resolution)
-    print_coverage_report()
+    print_coverage_report(symbols, timeframes)
 
 
 def main():
@@ -125,8 +132,12 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--backfill", action="store_true")
     group.add_argument("--update", action="store_true")
+    parser.add_argument("--symbol", nargs="+", choices=SYMBOLS, metavar="SYMBOL",
+                        help="restrict to these symbol(s); default all")
+    parser.add_argument("--timeframe", nargs="+", choices=TIMEFRAMES, metavar="TF",
+                        help="restrict to these timeframe(s); default all")
     args = parser.parse_args()
-    run("backfill" if args.backfill else "update")
+    run("backfill" if args.backfill else "update", symbols=args.symbol, timeframes=args.timeframe)
 
 
 if __name__ == "__main__":

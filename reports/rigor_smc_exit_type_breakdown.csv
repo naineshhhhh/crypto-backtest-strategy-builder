@@ -1,0 +1,4 @@
+exit_type,share_pct,mean_r,median_r,win_pct,n
+backtest_end,0.2,3.281,2.856,100.0,10
+fallback_stop,83.1,-1.225,-1.18,0.0,4286
+signal,16.7,6.429,3.404,85.2,861
